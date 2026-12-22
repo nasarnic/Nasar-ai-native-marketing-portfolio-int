@@ -1,8 +1,9 @@
-# Nasar portfolio 3d render need changes
+# Nasar portfolio: Cut 4, the comic
 
-Snapshot of the 3D scroll-film portfolio as of 15 Dec 2026 (marked "needs changes").
+Interactive 3D scroll-film portfolio in a comic-book style (latest version, 22 Dec 2026).
 
-- `index.html`: the whole site (HTML, CSS, JS). Open it in a browser next to `three.min.js`.
+- `index.html`: the whole site (HTML, CSS, JS).
 - `three.min.js`: Three.js r160, shipped locally so the page needs no CDN.
+- `ev1.jpg` to `ev7.jpg`: CXO roundtable and golf day photos shown in the underwater swim.
 
-The earlier 2D version is kept as `../site/index_v1_2d.html`.
+The previous version (the 3D render marked "needs changes", 15 Dec 2026) is kept at the git tag `v3-3d-render`.
