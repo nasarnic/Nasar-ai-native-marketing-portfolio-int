@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nasar · Cut 4: the comic</title>
-<meta name="claude:search" content="An interactive 3D comic film portfolio that plays in short beats: tap, scroll or hold to move the story on, and tap the event photos to view them. A cel-shaded boy jumps from a plane at sunrise, falls through clouds, parachutes onto an island, runs a coast road, dives off a cliff into the sea and ends under a moonlit constellation, while the camera tracks, orbits and dollies with him. Every career fact is written on an object in the scene. Ends with a resume and contact tickets.">
+<meta name="claude:search" content="An interactive 3D comic film portfolio. It opens with a prompt that types itself and a cinematic making-of of the first shot, from wireframe to clay to colour, then plays in short beats: tap, scroll or hold to move the story on, and tap the event photos to view them. A cel-shaded boy jumps from a plane at sunrise, falls through clouds, parachutes onto an island, runs a coast road, dives off a cliff into the sea and ends under a moonlit constellation, while the camera tracks, orbits and dollies with him. Every career fact is written on an object in the scene. Ends with a resume and contact tickets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Dela+Gothic+One&family=DM+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
@@ -66,22 +66,65 @@ button{font:inherit;cursor:pointer}
 .hb:focus-visible,.tick:focus-visible,#jump:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 #clock{position:absolute;left:16px;bottom:14px;font:600 13px 'IBM Plex Mono';color:#fff;text-shadow:0 1px 3px #000}
 #bar{position:absolute;left:0;bottom:0;height:3px;background:var(--or);width:0}
-/* gate */
-#gate{position:fixed;inset:0;z-index:10;display:grid;place-items:center;text-align:center;padding:24px}
-#gate .half{position:absolute;left:0;right:0;height:50.5%;background:linear-gradient(#0a1430,#16285a);transition:transform 1s cubic-bezier(.7,0,.2,1)}
-#gate .half.a{top:0;border-bottom:4px solid #d8342a}
-#gate .half.b{bottom:0;background:linear-gradient(#16285a,#24356f)}
-#gate.open .half.a{transform:translateY(-102%)}
-#gate.open .half.b{transform:translateY(102%)}
-#gate .in{position:relative;z-index:1;transition:opacity .4s}
-#gate.open .in{opacity:0}
-#alt{font:400 clamp(44px,13vw,96px)/1 'Dela Gothic One';color:#fff;text-shadow:4px 4px 0 #d8342a}
-#alt small{font-size:.32em;display:block;color:#9fb3e6;text-shadow:none;margin-top:8px;font-family:'IBM Plex Mono'}
-#gate p{max-width:30em;color:#cfdaf7;margin:18px auto 22px}
-#jump{min-height:52px;padding:10px 34px;border:3px solid #111;border-radius:999px;background:var(--or);color:#fff;font:400 20px 'Dela Gothic One';box-shadow:4px 4px 0 #111;opacity:.35;transition:opacity .3s}
-#jump.ready{opacity:1}
-#snd0{display:block;margin:16px auto 0;background:none;border:0;color:#cfdaf7;min-height:44px;text-decoration:underline}
+/* opening: the prompt */
+#gate{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 42%,#0d1533 0%,#03050c 70%);transition:opacity .7s ease}
+#gate::before{content:"";position:absolute;inset:-60%;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");opacity:.07;animation:grain .6s steps(4) infinite;pointer-events:none}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-4%)}75%{transform:translate(-3%,-2%)}}
+#gate.fade{opacity:0;pointer-events:none}
+#gate .in{position:relative;width:min(92vw,660px);text-align:left}
+.pbox{background:rgba(13,17,36,.9);border:1px solid #2a3462;border-radius:18px;padding:20px 22px 18px;box-shadow:0 30px 90px rgba(70,100,255,.18),inset 0 1px 0 rgba(255,255,255,.05);transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .55s ease .25s}
+#gate.go .pbox{transform:translateY(-34vh) scale(.55);opacity:0}
+.plabel{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#7f8bc2;text-transform:uppercase;display:flex;gap:9px;align-items:center}
+.plabel::before{content:"";width:8px;height:8px;border-radius:50%;background:#45f07a;box-shadow:0 0 10px #45f07a}
+.ptext{font:500 clamp(17px,2.6vw,23px)/1.5 'IBM Plex Mono',monospace;color:#eef2ff;margin:14px 0 18px;min-height:4.5em}
+.ptext .gt{color:#ffe14d;margin-right:8px}
+.ptext .w{transition:color .3s,text-shadow .3s}.ptext .w.lit{color:#ffe14d;text-shadow:0 0 16px rgba(255,225,77,.75)}
+.caret{display:inline-block;width:.55em;height:1.1em;background:#ffe14d;vertical-align:-.2em;margin-left:3px;animation:blink 1s steps(1) infinite}
+#gate.go .caret{display:none}
+.prow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#jump{min-height:50px;padding:10px 26px;border:0;border-radius:12px;background:#e63b2e;color:#fff;font:400 23px 'Bangers',sans-serif;letter-spacing:.08em;box-shadow:0 10px 34px rgba(230,59,46,.35);opacity:.3;transition:opacity .4s,transform .15s}
+#jump.ready{opacity:1}#jump.ready:hover{transform:translateY(-1px)}
+#jump:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+#snd0{background:none;border:0;color:#8f9bd0;text-decoration:underline;min-height:44px;font:600 14px 'DM Sans'}
+.pfoot{margin-top:18px;font:400 16px 'Bangers',sans-serif;letter-spacing:.18em;color:#4f5a8a;text-align:center}
 #nogl{display:none;margin-top:14px;color:#ffd36b}
+/* opening: the making-of */
+body.intro #ui,body.intro #hud,body.intro #cue{opacity:0!important;pointer-events:none!important}
+#ui,#hud{transition:opacity .8s ease}
+body.intro:not(.inked) #frame,body.intro:not(.inked) #tone{opacity:0}
+body.inked #frame{animation:frameIn .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes frameIn{from{transform:scale(1.08);opacity:0}}
+#bars i{position:fixed;left:0;right:0;height:9vh;background:#000;z-index:8;transition:transform 1.2s cubic-bezier(.7,0,.2,1);pointer-events:none}
+#bars i:first-child{top:0;transform:translateY(-100%)}#bars i:last-child{bottom:0;transform:translateY(100%)}
+body.letterbox #bars i{transform:none}
+#mk{position:fixed;inset:0;z-index:9;pointer-events:none;opacity:0;transition:opacity .7s;font:600 12px/1.55 'IBM Plex Mono',monospace;color:#d6ecff;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+body.making #mk{opacity:1}
+#mk .tl,#mk .tr{position:absolute;top:calc(9vh + 18px)}#mk .ps,#mk .br{position:absolute;bottom:calc(9vh + 18px)}
+#mk .tl,#mk .ps{left:clamp(42px,4vw,56px)}#mk .tr,#mk .br{right:clamp(42px,4vw,56px);text-align:right}
+#mk .tl{max-width:min(52vw,440px)}#mk small{display:block;color:#7fe9ff;letter-spacing:.16em}
+#mk .tr{letter-spacing:.14em}
+#mk .ps div{opacity:.38;transition:opacity .3s,color .3s}#mk .ps div::before{content:"○ "}
+#mk .ps .now{opacity:1;color:#fff}#mk .ps .now::before{content:"▸ ";color:#ffe14d}#mk .ps .ok{opacity:.9;color:#7dffb1}#mk .ps .ok::before{content:"✓ "}
+#mk .bar{width:min(40vw,260px);height:3px;background:rgba(255,255,255,.18);margin:6px 0 0 auto;overflow:hidden}#mk .bar i{display:block;height:100%;width:0;background:#ffe14d}
+#mk .cm{position:absolute;width:22px;height:22px;border:2px solid rgba(255,255,255,.65)}
+#mk .cm.a{left:12px;top:calc(9vh + 8px);border-right:0;border-bottom:0}#mk .cm.b{right:12px;top:calc(9vh + 8px);border-left:0;border-bottom:0}#mk .cm.c{left:12px;bottom:calc(9vh + 8px);border-right:0;border-top:0}#mk .cm.d{right:12px;bottom:calc(9vh + 8px);border-left:0;border-top:0}
+#skipi{position:fixed;z-index:11;right:14px;top:calc(9vh - 46px);min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#dfe6ff;font:600 12px 'DM Sans';opacity:0;pointer-events:none;transition:opacity .5s}
+body.making #skipi{opacity:1;pointer-events:auto}
+@media(max-width:600px){#mk{font-size:11px}#mk .tl{max-width:72vw}#mk .tr{display:none}#mk .br{bottom:calc(9vh + 100px)}#mk .tl,#mk .ps{left:30px}#mk .br{right:30px}#skipi{top:10px}}
+#slam{position:fixed;inset:0;z-index:9;display:grid;place-items:center;pointer-events:none;text-align:center;padding:0 16px}
+#slam::before{content:"";position:fixed;inset:0;background:#fff;opacity:0}
+body.slam #slam::before{animation:sflash .35s ease-out}
+@keyframes sflash{0%{opacity:0}15%{opacity:.85}100%{opacity:0}}
+#slam .w{opacity:0}
+body.slam #slam .w{animation:slamIn .6s cubic-bezier(.2,1.5,.35,1) forwards}
+body.slamout #slam .w{animation:slamOut .75s cubic-bezier(.6,0,.4,1) forwards}
+@keyframes slamIn{0%{opacity:0;transform:scale(2.6) rotate(-5deg);filter:blur(12px)}55%{opacity:1;filter:blur(0)}100%{opacity:1;transform:scale(1) rotate(-2deg);filter:blur(0)}}
+@keyframes slamOut{from{opacity:1;transform:scale(1) rotate(-2deg)}to{opacity:0;transform:translateY(-34vh) scale(.55) rotate(-7deg)}}
+#slam .iss{font:400 15px 'Bangers',sans-serif;letter-spacing:.14em;background:#111;color:#ffe14d;display:inline-block;padding:5px 12px;transform:rotate(-2deg)}
+#slam h1{font:400 clamp(40px,7vw,104px)/.92 'Bangers',sans-serif;margin:14px 0 0;color:#fff;-webkit-text-stroke:3px #111;text-shadow:6px 6px 0 #111;letter-spacing:.02em}
+#slam h1 em{font-style:normal;color:#e63b2e}
+body.shake #cv{animation:shk .38s}
+@keyframes shk{20%{transform:translate(-9px,6px)}40%{transform:translate(8px,-6px)}60%{transform:translate(-5px,3px)}80%{transform:translate(3px,-2px)}}
 /* sheet */
 #sheet{position:fixed;inset:0;z-index:20;display:none;background:rgba(3,6,18,.7);overflow:auto;padding:16px}
 #sheet.open{display:block}
@@ -117,18 +160,7 @@ button{font:inherit;cursor:pointer}
 .cbtn{min-height:50px;padding:8px 20px;border:3px solid #111;background:#fff;color:#111;font:400 21px 'Bangers';letter-spacing:.06em;text-decoration:none;display:inline-flex;align-items:center;box-shadow:4px 4px 0 #111}
 .cbtn.pri{background:#e63b2e;color:#fff}
 .cbtn:focus-visible{outline:3px solid #2fc4cf;outline-offset:3px}
-/* cover */
-#gate .half{background:#ffcf26 radial-gradient(rgba(214,120,0,.5) 1.3px,transparent 1.8px) 0 0/10px 10px}
-#gate .half.a{border-bottom:5px solid #111}
-#gate .half.b{background:#ffcf26 radial-gradient(rgba(214,120,0,.5) 1.3px,transparent 1.8px) 0 0/10px 10px}
-.cover .iss{font:400 15px 'Bangers',sans-serif;letter-spacing:.14em;background:#111;color:#ffe14d;display:inline-block;padding:5px 12px;transform:rotate(-2deg)}
-.cover .ttl{font:400 clamp(44px,7.2vw,104px)/.92 'Bangers',sans-serif;margin:16px 0 0;color:#fff;-webkit-text-stroke:3px #111;text-shadow:6px 6px 0 #111;letter-spacing:.02em}
-.cover .ttl em{font-style:normal;color:#e63b2e}
-#gate .cover .deck{max-width:33em;color:#0d1838;font:600 clamp(16px,1.7vw,19px)/1.45 'DM Sans';margin:20px auto 24px}
-.cover .six{font:700 12px 'IBM Plex Mono';color:#111;letter-spacing:.08em;text-transform:uppercase;margin:-8px auto 18px;color:#0d1838}
-#jump{background:#e63b2e;font:400 28px 'Bangers',sans-serif;letter-spacing:.08em}
-#gate #snd0{color:#111}
-#gate #nogl{color:#111}
+
 /* cue: what to do next */
 #cue{position:fixed;left:50%;bottom:clamp(16px,3.2vh,28px);z-index:6;display:flex;align-items:center;gap:12px;padding:8px 18px 8px 10px;min-height:58px;border:3px solid #111;border-radius:16px;background:#ffe14d;color:#111;box-shadow:5px 5px 0 #111;transform:translate(-50%,160%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .25s;text-align:left;width:max-content;max-width:calc(100vw - 24px);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
 #cue.on{transform:translate(-50%,0);opacity:1;pointer-events:auto;animation:bob 1.6s ease-in-out .6s infinite}
@@ -171,15 +203,15 @@ button{font:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="intro">
 <div id="gate">
-  <div class="half a"></div><div class="half b"></div>
-  <div class="in cover">
-    <div class="iss">Nasar · issue 01 · 2018 to now</div>
-    <h1 class="ttl">Starlight is the past,<br>arriving all at once.<br><em>So am I.</em></h1>
-    <button id="jump" disabled>Jump in</button>
-    <button id="snd0" aria-pressed="true">Sound: wind on</button>
-    <div id="nogl">Your browser can't run the 3D film. The resume still works: <button class="hb" id="cv0">Open resume</button></div>
+  <div class="in">
+    <div class="pbox"><div class="plabel">New shot · prompt</div>
+      <div class="ptext"><span class="gt">›</span><span id="ptx"></span><i class="caret"></i></div>
+      <div class="prow"><button id="jump" type="button" disabled>Generate</button><button id="snd0" type="button" aria-pressed="true">Sound: music on</button></div>
+      <div id="nogl">Your browser can't run the 3D film. The resume still works: <button class="hb" id="cv0">Open resume</button></div>
+    </div>
+    <div class="pfoot">Nasar · issue 01 · 2018 to now</div>
   </div>
 </div>
 
@@ -274,6 +306,14 @@ button{font:inherit;cursor:pointer}
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Event photos"><figure><img id="lbi" alt=""><figcaption><span id="lbc"></span><span id="lbn"></span></figcaption></figure><button class="lbb" id="lbx" type="button" aria-label="Close">✕</button><button class="lbb" id="lbp" type="button" aria-label="Previous photo">‹</button><button class="lbb" id="lbnx" type="button" aria-label="Next photo">›</button></div>
 
+<div id="bars" aria-hidden="true"><i></i><i></i></div>
+<div id="mk" aria-hidden="true"><div class="tl"><small>Prompt</small><span id="mkp"></span></div><div class="tr">SHOT 001 · NASAR · ISSUE 01</div>
+ <div class="ps"><div>wireframe</div><div>clay</div><div>light and colour</div><div>ink and dots</div></div>
+ <div class="br"><span id="mktc">00:00:00:00</span><div class="bar"><i id="mkbar"></i></div><span id="mkpct">Rendering shot 001 · 0%</span></div>
+ <i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i></div>
+<button id="skipi" type="button">Skip intro</button>
+<div id="slam" aria-hidden="true"><div class="w"><div class="iss">Nasar · issue 01 · 2018 to now</div><h1>Starlight is the past,<br>arriving all at once.<br><em>So am I.</em></h1></div></div>
+
 <div id="sheet" role="dialog" aria-modal="true" aria-label="Resume"><div id="paper"><button class="hb" id="close">Close</button><div id="pbody"></div></div></div>
 
 <script src="three.min.js"></script>
@@ -353,6 +393,7 @@ const sun=new T3.DirectionalLight(0xffffff,2.4);scene.add(sun);scene.add(sun.tar
 scene.fog=new T3.Fog(0xffffff,200,1100);
 
 /* ---------- terrain ---------- */
+let terr;
 function Hgt(x,z){const dx=(x+10)*.9,dz=z+70,r=Math.hypot(dx,dz);const m=1-ss(92,106,r);
  let land=1.5+ss(85,40,r)*3+ss(10,-60,z)*14*(.6+.4*Math.sin(x*.05)*Math.cos(z*.07));
  const pl=ss(5,35,x-z*.3);land=lerp(land,20+Math.sin(z*.13)*.3,pl);
@@ -360,7 +401,7 @@ function Hgt(x,z){const dx=(x+10)*.9,dz=z+70,r=Math.hypot(dx,dz);const m=1-ss(92
 {const g=new T3.PlaneGeometry(440,440,220,220);g.rotateX(-Math.PI/2);g.translate(0,0,-80);const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,Hgt(p.getX(i),p.getZ(i)));g.computeVertexNormals();
  const n=g.attributes.normal,cols=[],c=new T3.Color();for(let i=0;i<p.count;i++){const y=p.getY(i),ny=n.getY(i);
   if(y<-3)c.set(0x2f6170);else if(ny<.62)c.set(0x9a6f48);else if(y<3.4)c.set(0xecd8a4);else if(y>18)c.set(0x6fae4e);else c.set(0x5aa748);cols.push(c.r,c.g,c.b)}
- g.setAttribute('color',new T3.Float32BufferAttribute(cols,3));scene.add(new T3.Mesh(g,new T3.MeshToonMaterial({vertexColors:true,gradientMap:gm})))}
+ g.setAttribute('color',new T3.Float32BufferAttribute(cols,3));terr=new T3.Mesh(g,new T3.MeshToonMaterial({vertexColors:true,gradientMap:gm}));scene.add(terr)}
 const seaM=new T3.MeshToonMaterial({color:0x22aecb,gradientMap:gm,side:T3.DoubleSide,transparent:true,opacity:.88});
 /* the sea moves: rolling swells around the island that flatten out toward the horizon, with tilted normals so the toon bands ripple */
 const seaT={value:0};seaM.onBeforeCompile=s=>{s.uniforms.uT=seaT;s.vertexShader='uniform float uT;\n'+s.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nvec2 q=position.xy;float fd=clamp(1.-length(q)/340.,0.,1.);float a1=q.x*.11+uT*1.3,a2=q.y*.15-uT*1.05,a3=(q.x+q.y)*.05+uT*.6;float wv=(.3*sin(a1)+.22*sin(a2)+.35*sin(a3))*fd;objectNormal=normalize(vec3(-(.3*.11*cos(a1)+.35*.05*cos(a3))*fd*6.,-(.22*.15*cos(a2)+.35*.05*cos(a3))*fd*6.,1.));').replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.z+=wv;')};
@@ -818,6 +859,7 @@ function frame(){
  window.__jp=[j,+p.toFixed(3)];audio.rp=null;const b=S.boy(p);boy.at(b.pos,b.yaw||0,b.pitch||0,b.roll||0,b.scale===undefined?1:Math.max(b.scale,.001));boy.pose(b.pose);if(b.hide)boy.root.visible=false;
  let c=S.cam(p,b);{const gh=Hgt(c.pos.x,c.pos.z)+.75;if(c.pos.y<gh&&gh>-5)c.pos.y=gh}
  if(j>0&&p<BL&&!S.noBlend){const pS=SC[j-1],pb=pS.boy(1),pc=pS.cam(1,pb),w=io(p/BL);c={pos:pc.pos.lerp(c.pos,w),look:pc.look.lerp(c.look,w)}}
+ if(!INTRO.done){const e=INTRO.on?io(cl((INTRO.t-TL.hide)/(TL.out-TL.hide))):0;c={pos:INTRO.p0.clone().lerp(c.pos,e),look:INTRO.l0.clone().lerp(c.look,e)}}
  {const gh=Hgt(c.pos.x,c.pos.z)+.75;if(c.pos.y<gh&&gh>-5)c.pos.y=gh}cam.position.copy(c.pos);cam.lookAt(c.look);skyG.position.copy(cam.position);
  scene.updateMatrixWorld();
  shown=new Set();
@@ -833,10 +875,10 @@ function frame(){
  OV.forEach(e=>{if(!shown.has(e)&&e.style.visibility!=='hidden'){e.style.visibility='hidden';e.style.opacity=0}});
  slabEl.forEach(e=>{if(!shown.has(e)&&e.style.visibility!=='hidden'){e.style.visibility='hidden'}});
  $('#bar').style.width=cl(u/total)*100+'%';
- nearCull(); R.render(scene,cam);
+ nearCull(); if(INTRO.on)introRender();else R.render(scene,cam);
  audio.mix(SC[j].start+p*SC[j].len);
 }
-let lastT=performance.now();function loop(){const n=performance.now();P.tick((n-lastT)/1000);lastT=n;frame();requestAnimationFrame(loop)}
+let lastT=performance.now();function loop(){const n=performance.now(),dt=(n-lastT)/1000;P.tick(dt);introTick(Math.min(dt,.05));lastT=n;frame();requestAnimationFrame(loop)}
 
 /* ---------- audio ----------
    Every sound here was made from scratch for this page (rendered offline, see snd/README.md): a warm keys and strings score
@@ -857,13 +899,15 @@ const audio={on:false,ctx:null,lastStep:-1,B:{},G:{},
   const nb=A.createBuffer(1,A.sampleRate,A.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;this.wn=nb;
   this.load();
  }catch(e){this.ctx=null}},
- async load(){const A=this.ctx,names=['score','pulse','wind','waves','under','fire','night','splash','shutter','chute','whoosh','steps'];
+ async load(){const A=this.ctx,names=['riser','boom','score','pulse','wind','waves','under','fire','night','splash','shutter','chute','whoosh','steps'];
   await Promise.all(names.map(async n=>{try{const r=await fetch('snd/'+n+'.mp3');const ab=await r.arrayBuffer();this.B[n]=await new Promise((ok,no)=>A.decodeAudioData(ab,ok,no))}catch(e){}}));
   const t0=A.currentTime+.08;
   const loop=(n,dest,g0=0)=>{const b=this.B[n];if(!b)return;const s=A.createBufferSource(),g=A.createGain();s.buffer=b;s.loop=true;const L=this.LEN[n],ex=b.duration-L,st=ex>.02?Math.min(1105/44100,ex):0;s.loopStart=st;s.loopEnd=st+L;g.gain.value=g0;s.connect(g).connect(dest);s.start(t0,st);this.G[n]=g};
   loop('score',this.mus,.5);loop('pulse',this.mus,0);['wind','waves','under','fire','night'].forEach(n=>loop(n,this.amb,0));
-  this.mus.gain.setTargetAtTime(1,t0,.8)},
- play(n,vol=1,rate=1,off=0,dur){const A=this.ctx,b=this.B[n];if(!A||!b||!this.on)return;const s=A.createBufferSource(),g=A.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=vol;s.connect(g).connect(this.bus);s.start(A.currentTime,off,dur)},
+  if(this.mIn)this.mus.gain.setTargetAtTime(1,t0,1.2)},
+ musicIn(){this.mIn=1;if(this.ctx)this.mus.gain.setTargetAtTime(1,this.ctx.currentTime,1.2)},
+ blip(i){const A=this.ctx;if(!A||!this.on)return;const t=A.currentTime;this.tone(1500+i*220,1500+i*220,t,.025,.06,'square');this.tone(2200+i*220,2200+i*220,t+.07,.018,.05,'square')},
+ play(n,vol=1,rate=1,off=0,dur){const A=this.ctx,b=this.B[n];if(!A||!b||!this.on)return;const s=A.createBufferSource(),g=A.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=vol;s.connect(g).connect(this.bus);s.start(A.currentTime,off,dur);return s},
  note(fr,vol=.12,dur=.9,type='sine',when=0){const A=this.ctx;if(!A)return;const t=A.currentTime+when,o=A.createOscillator(),o2=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.value=fr;o2.type='sine';o2.frequency.value=fr*4.01;const g2=A.createGain();g2.gain.value=.18;
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g);o2.connect(g2).connect(g);g.connect(this.bus);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05)},
  mf2(m){return 440*Math.pow(2,(m-69)/12)},
@@ -1002,11 +1046,81 @@ lb.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLB()}else if(e.key==
  lb.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))lbSet(lbN+(dx<0?1:-1),dx<0?1:-1);else if(dy>90)closeLB()},{passive:true})}
 evPh.forEach((_,i)=>{const im=new Image();im.src='ev'+(i+1)+'.jpg'});
 
+/* ---------- the opening: a prompt types itself, then the first shot is made in front of you, pass by pass ---------- */
+const PROMPT='a physics graduate at the open door of a plane, sunrise over the sea, comic style';
+const TL={hide:1.2,s1:[1.3,2.7],s2:[3.5,5.0],s3:[5.8,7.3],ink:7.45,title:7.6,out:10.1,end:11.2};
+const INTRO={on:0,t:0,done:0,p0:off(PL,-8.6,.95,-1.15),l0:off(DOOR,-1.6,.2,1.2)};
+U=STOPS[1].u;
+const wireM=new T3.MeshBasicMaterial({color:0x8fe6ff,wireframe:true,transparent:true,opacity:.9}),clayM=new T3.MeshStandardMaterial({color:0xd8d2c6,roughness:.85,metalness:0,side:T3.DoubleSide});
+const wireFog=new T3.Fog(0x040816,12,110),clayFog=new T3.Fog(0x8a8f9b,40,420);
+const OLM=[],SPR=[];scene.traverse(o=>{if(o.material===OL)OLM.push(o);if(o.isSprite)SPR.push(o)});
+let rtA=null,rtB=null;const mkRT=()=>new T3.WebGLRenderTarget(4,4,{type:T3.HalfFloatType,samples:coarse?0:4});
+function renderPass(kind,rt){R.setRenderTarget(rt);
+ if(kind==='void'){const cc=R.getClearColor(new T3.Color()),ca=R.getClearAlpha();R.setClearColor(0x000000,1);R.clear();R.setClearColor(cc,ca);R.setRenderTarget(null);return}
+ if(kind==='final'){R.render(scene,cam);R.setRenderTarget(null);return}
+ const sf=scene.fog,sv=skyG.visible,se=sea.visible,te=terr.visible,cc=R.getClearColor(new T3.Color()),ca=R.getClearAlpha(),spv=SPR.map(o=>o.visible);
+ skyG.visible=false;sea.visible=false;OLM.forEach(o=>o.visible=false);SPR.forEach(o=>o.visible=false);
+ if(kind==='wire'){scene.overrideMaterial=wireM;scene.fog=wireFog;terr.visible=false;R.setClearColor(0x040816,1)}
+ else{scene.overrideMaterial=clayM;scene.fog=clayFog;R.setClearColor(0x8a8f9b,1)}
+ R.render(scene,cam);
+ scene.overrideMaterial=null;scene.fog=sf;skyG.visible=sv;sea.visible=se;terr.visible=te;OLM.forEach(o=>o.visible=true);SPR.forEach((o,i)=>o.visible=spv[i]);R.setClearColor(cc,ca);R.setRenderTarget(null)}
+const compM=new T3.ShaderMaterial({depthTest:false,depthWrite:false,
+ uniforms:{tA:{value:null},tB:{value:null},prog:{value:0},mode:{value:0},time:{value:0},fx:{value:1},ctr:{value:new T3.Vector2(.5,.5)},res:{value:new T3.Vector2(1,1)},edge:{value:new T3.Color(0x7fe9ff)}},
+ vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
+ fragmentShader:`uniform sampler2D tA,tB;uniform float prog,mode,time,fx;uniform vec2 ctr,res;uniform vec3 edge;varying vec2 vUv;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){vec2 uv=vUv;float asp=res.x/res.y,d;
+ if(mode<.5)d=1.-uv.y;else if(mode<1.5)d=uv.x*.82+(1.-uv.y)*.18;else d=length((uv-ctr)*vec2(asp,1.))/max(asp,1.)/.95;
+ float n=(vn(uv*vec2(asp,1.)*3.+vec2(0.,time*.3))-.5)*.035+(vn(uv*vec2(asp,1.)*40.)-.5)*.004;
+ float x=d+n-(prog*1.3-.15),m=1.-smoothstep(-.0025,.0025,x),g=exp(-abs(x)*320.)+exp(-abs(x)*45.)*.22,lead=exp(-max(x,0.)*30.)*step(0.,x),ab=g*.004+lead*.001;
+ vec3 a=texture2D(tA,uv).rgb,b=vec3(texture2D(tB,uv+vec2(ab,0.)).r,texture2D(tB,uv).g,texture2D(tB,uv-vec2(ab,0.)).b),c=mix(a,b,m);
+ c+=edge*(g*1.3+lead*.08)*step(.001,prog)*step(prog,.999);
+ vec2 q=uv-.5;c*=1.-dot(q,q)*.55*fx;
+ gl_FragColor=vec4(max(c,0.),1.);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+ gl_FragColor.rgb+=(h(uv*res+fract(time)*91.)-.5)*.045*fx;
+}`});
+const compS=new T3.Scene(),compC=new T3.OrthographicCamera(-1,1,1,-1,0,1);{const q=new T3.Mesh(new T3.PlaneGeometry(2,2),compM);q.frustumCulled=false;compS.add(q)}
+function introRender(){const t=INTRO.t,sz=R.getDrawingBufferSize(new T3.Vector2());
+ if(!rtA||rtA.width!==sz.x||rtA.height!==sz.y){rtA&&rtA.dispose();rtB&&rtB.dispose();rtA=mkRT();rtB=mkRT();rtA.setSize(sz.x,sz.y);rtB.setSize(sz.x,sz.y)}
+ const seg=r=>cl((t-r[0])/(r[1]-r[0]));let a,b,pr,mode,edge;
+ if(t<TL.s2[0]){a='void';b='wire';pr=seg(TL.s1);mode=0;edge=0x7fe9ff}else if(t<TL.s3[0]){a='wire';b='clay';pr=seg(TL.s2);mode=1;edge=0xcdf6ff}else{a='clay';b='final';pr=seg(TL.s3);mode=2;edge=0xffd89a}
+ if(pr<1)renderPass(a,rtA);if(pr>0)renderPass(b,rtB);
+ const U_=compM.uniforms;U_.tA.value=(pr<1?rtA:rtB).texture;U_.tB.value=(pr>0?rtB:rtA).texture;U_.prog.value=pr;U_.mode.value=mode;U_.edge.value.set(edge);U_.time.value=performance.now()/1000;U_.res.value.set(W,H);
+ U_.fx.value=1-k(t,TL.title,TL.end);const hq=scr(boy.wp('head',[0,.4,0]));U_.ctr.value.set(hq.x/W,1-hq.y/H);
+ R.setRenderTarget(null);R.render(compS,compC)}
+const mkP=[...document.querySelectorAll('#mk .ps div')],passOn=i=>{mkP[i]&&mkP[i].classList.add('now');audio.blip(i)},passOk=i=>{mkP[i]&&(mkP[i].classList.remove('now'),mkP[i].classList.add('ok'))};
+const body=document.body,pad=(n,l=2)=>String(n).padStart(l,'0');
+function introTick(dt){if(!INTRO.on)return;const t0=INTRO.t,t=INTRO.t=t0+dt,hit=x=>t0<x&&t>=x;
+ if(hit(TL.hide))$('#gate').style.display='none';
+ if(hit(TL.s1[0])){body.classList.add('making');passOn(0)}
+ if(hit(TL.s2[0])){passOk(0);passOn(1)}
+ if(hit(TL.s3[0])){passOk(1);passOn(2)}
+ if(hit(TL.s3[1])){passOk(2);passOn(3)}
+ if(hit(TL.ink)){passOk(3);body.classList.add('inked')}
+ if(hit(TL.title)){body.classList.add('slam','shake');audio.play('boom',1);audio.musicIn();setTimeout(()=>body.classList.remove('shake'),400)}
+ if(hit(TL.out)){body.classList.add('slamout');body.classList.remove('making','letterbox')}
+ const f=Math.floor(Math.max(0,t-TL.s1[0])*24);$('#mktc').textContent=`00:00:${pad(Math.floor(f/24))}:${pad(f%24)}`;
+ const pc=Math.round(cl((t-TL.s1[0])/(TL.ink-TL.s1[0]))*100);$('#mkbar').style.width=pc+'%';$('#mkpct').textContent=pc<100?'Rendering shot 001 · '+pc+'%':'Render complete';
+ if(t>=TL.end)finishIntro()}
+function finishIntro(skip){INTRO.on=0;INTRO.done=1;if(skip&&INTRO.rs){try{INTRO.rs.stop()}catch(e){}}if(skip)audio.musicIn();
+ $('#gate').style.display='none';body.classList.remove('making','letterbox','slam','shake','intro');body.classList.add('inked');if(skip)body.classList.add('slamout');
+ P.started=1;P.si=1;P.mode='wait';U=STOPS[1].u;cue.show(STOPS[1])}
+function startIntro(){if(INTRO.on||INTRO.done)return;audio.set(wantSound);
+ $('#ptx').innerHTML=PROMPT.split(' ').map((w,i)=>`<span class="w" style="transition-delay:${i*45}ms">${esc(w)}</span>`).join(' ');void $('#ptx').offsetWidth;$('#ptx').querySelectorAll('.w').forEach(e=>e.classList.add('lit'));
+ $('#mkp').textContent=PROMPT;$('#gate').classList.add('go');INTRO.on=1;INTRO.t=0;body.classList.add('letterbox');INTRO.rs=audio.play('riser',.75);setTimeout(()=>$('#gate').classList.add('fade'),650)}
+$('#skipi').onclick=()=>finishIntro(true);
+window.__I=INTRO;
+
 /* ---------- gate ---------- */
 let wantSound=!coarse;const s0=$('#snd0');const s0t=()=>{s0.textContent=wantSound?'Sound: music on':'Sound: off';s0.setAttribute('aria-pressed',wantSound)};s0t();s0.onclick=()=>{wantSound=!wantSound;s0t()};
-const t0=performance.now();let fontsOk=false;(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>fontsOk=true);setTimeout(()=>fontsOk=true,4000);
-(function alt(){const t=cl((performance.now()-t0)/1900);if(t<1||!fontsOk)requestAnimationFrame(alt);else{const j=$('#jump');j.disabled=false;j.classList.add('ready');j.focus({preventScroll:true})}})();
-$('#jump').onclick=()=>{$('#gate').classList.add('open');audio.set(wantSound);P.started=1;setTimeout(()=>{$('#gate').style.display='none';P.go(1)},900)};
+audio.init();
+let fontsOk=false,typed=false;(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{fontsOk=true;ready()});setTimeout(()=>{fontsOk=true;ready()},4000);
+function ready(){if(!fontsOk||!typed)return;const j=$('#jump');j.disabled=false;j.classList.add('ready');j.focus({preventScroll:true})}
+{const ptx=$('#ptx');let i=0;const ty=()=>{ptx.textContent=PROMPT.slice(0,i);if(i++<PROMPT.length)setTimeout(ty,i<4?150:22+Math.random()*34);else{typed=true;ready()}};if(RM){ptx.textContent=PROMPT;typed=true}else setTimeout(ty,600)}
+$('#jump').onclick=startIntro;
 $('#snd').onclick=()=>audio.set(!audio.on);
 $('#skip').onclick=()=>P.end();
 $('#mark').onclick=e=>{e.preventDefault();if(P.started)P.restart()};

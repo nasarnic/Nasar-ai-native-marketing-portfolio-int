@@ -326,7 +326,29 @@ def score():
     write('score', L, peak=0.8, stereo=R); write('pulse', pulse, peak=0.8)
     LENS['score'] = LENS['pulse'] = int(D*SR)
 
-for fn in [splash, under, waves, wind, fire, night, shutter, chute, whoosh, steps, score]:
+
+# ---------------- intro: a cinematic riser and the impact when the comic slams in ----------------
+def riser():
+    D = 7.5; n = int(D*SR); t = np.arange(n)/SR; y = np.zeros(n); ramp = (t/D)**2.2
+    for base in (55, 82.4, 110, 164.8):
+        f = base*(1+ramp*1.0)
+        ph = 2*np.pi*np.cumsum(f)/SR
+        y += sum(np.sin(ph*h + h*0.7)/h**1.2 for h in range(1, 9))*0.18
+    y = shape(y, lambda tc, f: lp_curve(f, 300+5200*np.clip(tc/D, 0, 1)**2, 2))
+    sw = shape(white(n), lambda tc, f: np.exp(-((np.log(np.maximum(f, 20))-np.log(400+5000*np.clip(tc/D, 0, 1)**1.6))/0.9)**2))*ramp*0.9
+    y = (y + sw)*np.clip(t/1.0, 0, 1)*np.clip((D-t)/0.06, 0, 1)
+    y = reverb(y, 2.2, 0.3, damp=6000)
+    write('riser', y)
+def boom():
+    D = 4.0; n = int(D*SR); t = np.arange(n)/SR; y = np.zeros(n)
+    sub = np.sin(2*np.pi*(58*t - 9*t*t))*np.exp(-t/0.9)*(t < 3.5); y += sub*0.9
+    hit = shape(white(n)*np.exp(-t/0.12), lambda tc, f: lp_curve(f, 2500, 2)*hp_curve(f, 40)); y += hit*0.7
+    crack = filt(white(int(0.03*SR)), 'hp', 2500)*np.exp(-np.arange(int(0.03*SR))/SR/0.006); add(y, crack*0.5, 0)
+    y = reverb(y, 3.0, 0.4, damp=3500)
+    y *= np.clip((D-t)/0.4, 0, 1)
+    write('boom', y)
+
+for fn in [splash, under, waves, wind, fire, night, shutter, chute, whoosh, steps, score, riser, boom]:
     fn()
 json.dump(LENS, open(os.path.join(OUT, 'lens.json'), 'w'))
 print(LENS)

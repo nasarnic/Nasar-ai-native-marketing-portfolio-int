@@ -12,6 +12,7 @@ No recordings, samples or sound libraries were used, so there is nothing to lice
 | `under.mp3` | the deep: low rumble and muffled bubbles |
 | `splash.mp3` | the cliff dive entry: impact, the water sheet, a cavity gulp, hundreds of bubbles and drops falling back |
 | `fire.mp3`, `night.mp3` | campfire, and crickets in still night air |
+| `riser.mp3`, `boom.mp3` | the opening: a cinematic riser under the making-of, and the impact when the title slams in |
 | `shutter.mp3`, `chute.mp3`, `whoosh.mp3`, `steps.mp3` | camera shutter, parachute opening, air whoosh, four footsteps |
 
 To change a sound, edit the matching function in `tools/render_audio.py`, run
