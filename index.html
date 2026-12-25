@@ -49,6 +49,7 @@ button{font:inherit;cursor:pointer}
 #tl i{flex:1;border-radius:3px}
 #speed{background:repeating-linear-gradient(90deg,transparent 0 9vw,rgba(255,255,255,.22) 9vw calc(9vw + 2px));-webkit-mask:radial-gradient(ellipse at center,transparent 35%,#000 75%);mask:radial-gradient(ellipse at center,transparent 35%,#000 75%)}
 #flash{background:#fff}
+#rise{background-image:radial-gradient(circle at 30% 40%,rgba(225,250,255,.85) 0 2px,transparent 3px),radial-gradient(circle at 70% 20%,rgba(225,250,255,.6) 0 4px,transparent 5.5px),radial-gradient(circle at 15% 80%,rgba(225,250,255,.45) 0 7px,transparent 8.5px);background-size:97px 151px,163px 229px,241px 317px}
 #burst{background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(17,17,17,.55) 0deg 1.4deg,transparent 1.4deg 6deg);-webkit-mask:radial-gradient(ellipse at center,transparent 38%,#000 80%);mask:radial-gradient(ellipse at center,transparent 38%,#000 80%)}
 #term{pointer-events:auto;width:min(92vw,440px);background:#0b0f14;border:3px solid #111;box-shadow:6px 6px 0 #111;border-radius:10px;overflow:hidden;font:14px/1.5 'IBM Plex Mono',monospace;color:#9ff7c0}
 #term .tb{background:#20262f;padding:6px 10px;color:#aab;font-size:12px;display:flex;gap:6px;align-items:center}
@@ -210,6 +211,7 @@ button{font:inherit;cursor:pointer}
   <div class="ov tag stk" id="st3b" style="font-size:14px">After Effects</div>
   <div class="ov capt" id="fine3">Later: first prize, national photography contest, IIM Sambalpur.</div>
   <div class="ov" id="flash" style="width:100%;height:100%"></div>
+  <div class="ov" id="rise" style="width:100%;height:100%"></div>
   <!-- 4 -->
   <div class="ov patch" id="patch4" style="font-size:13px">MBA · 2021–23</div>
   <div class="ov say think" id="s3">People decide with feelings, then explain with reasons. <b>The MBA taught me to write for both.</b></div>
@@ -717,11 +719,16 @@ const SC=[
    if(P.mode==='wait'&&STOPS[P.si].kind==='look'){let best=null,bd=1e9;evPh.forEach(g=>{const q=scr(g.position);if(!q.ok||q.x<60||q.x>W-60||q.y<90||q.y>H-140)return;const d=Math.hypot(q.x-W/2,q.y-H*.45);if(d<bd){bd=d;best=g}});if(best&&GAL<.3)pin('#phint',.5+.5*Math.sin(now*4)**2,best.position,0,-H*.11)}}
   capt('#floor6',k(p,.78,.86),'b');say('#s5',k(p,.01,.04)*(1-k(p,.1,.13)),boy.wp('head',[0,.4,0]),-1);say('#s5j',k(p,.23,.25)*(1-k(p,.37,.39)),off(b.pos,0,1,0),1);sfx('#x5',k(p,.455,.47)*(1-k(p,.54,.6)),W*.5,H*.36,6,k(p,.455,.54));
   pin('#badge6',k(p,.46,.54)*(1-k(p,.96,1))*(1-GAL),boy.wp('torso',[0,.6,0]),0,-H*.28*eo(k(p,.46,.56)),Math.sin(p*14)*3)}},
-{len:2.2,noBlend:1,boy(p){const j=k(p,.66,.74);return{pos:RING.clone(),yaw:-60,pose:juggle(p*40),scale:j,hide:j<=0}},
+{len:2.2,noBlend:1,noWipe:1,boy(p){const j=k(p,.66,.74);return{pos:RING.clone(),yaw:-60,pose:juggle(p*40),scale:j,hide:j<=0}},
  cam(p,b){const cr=k(p,0,.25),a=lerp(.9,.9+Math.PI*.9,io(k(p,.2,.68)));const orb={pos:off(RING,Math.sin(a)*12,4.5,Math.cos(a)*12),look:off(RING,0,1,0)};
-  if(cr<1){/* out of the sea, straight to a high shot over the hill that drops into the orbit */const s=off(RING,Math.sin(.9)*26,lerp(26,4.5,eo(cr)),Math.cos(.9)*26);return{pos:s.lerp(orb.pos,eo(k(cr,.5,1))),look:off(RING,0,1,0)}}
+  if(p<.3){/* no cut: the camera rises from where the swim ended, up through the surface, then arcs over the bay and down into the orbit */
+   const e=SC[5].cam(1,SC[5].boy(1)),q=k(p,0,.3),surf=V(e.pos.x,3.2,e.pos.z),sl=off(RING,0,9,0);
+   if(q<.38){const r=io(k(q,0,.38));return{pos:e.pos.clone().lerp(surf,r),look:e.look.clone().lerp(sl,eo(r))}}
+   const t=ss(0,1,k(q,.38,1))*.5+eo(k(q,.38,1))*.5,C=V((surf.x+RING.x)/2,34,(surf.z+RING.z)/2),pos=surf.clone().multiplyScalar((1-t)*(1-t)).add(C.multiplyScalar(2*(1-t)*t)).add(orb.pos.clone().multiplyScalar(t*t));
+   return{pos,look:sl.clone().lerp(orb.look,eo(t))}}
   const near={pos:off(RING,Math.sin(a)*7.5,2.4,Math.cos(a)*7.5),look:off(RING,0,1.6,0)};const w=eo(k(p,.42,.62));return{pos:orb.pos.lerp(near.pos,w),look:orb.look.lerp(near.look,w)}},
- apply(p,b){const inn=k(p,.12,.3),mg=k(p,.5,.7),on=k(p,.66,.74);
+ apply(p,b){const inn=k(p,.3,.45),mg=k(p,.5,.7),on=k(p,.66,.74);
+  {const q=k(p,0,.3);full('#rise',(1-k(q,.24,.36))*(p<.3?1:0)*.9);$('#rise').style.backgroundPosition=`0 ${-p*2600}px,40px ${-p*1900}px,90px ${-p*1300}px`;full('#flash',Math.max(0,1-Math.abs(q-.3)*22)*.45)}
   copies.forEach((c,i)=>{const a=i/6*Math.PI*2+eo(mg)*Math.PI*1.5,r=3.6*(1-io(mg)),hop=Math.sin(Math.PI*cl(mg))*1.1,pos=off(RING,Math.sin(a)*r,hop,Math.cos(a)*r);const s=lerp(.001,1,eo(k(inn,i*.08,i*.08+.4)))*(1-k(mg,.78,1));
    c.root.visible=s>.01;c.at(pos,a/D2R,0,0,Math.max(s,.001));const P=Object.assign({},mg>.05&&mg<.9?POSE.sky:POSE.stand);if(!(mg>.05&&mg<.9)){P.lUA=[-95,0,10];P.lFA=[-25,0,0];P.head=[0,0,0]}c.pose(P);
    const pr=props7[i];pr.visible=s>.01||on>0;
@@ -815,7 +822,7 @@ function frame(){
  scene.updateMatrixWorld();
  shown=new Set();
  S.apply(p,b);
- {const pw=j>0&&!RM?k(p,0,.045):1;if(pw<1){const a=lerp(-30,130,pw),wp=$('#wipe');full(wp,1);wp.style.clipPath=`polygon(${a}% 0,${a+14}% 0,${a+4}% 100%,${a-10}% 100%)`}}
+ {const pw=j>0&&!RM&&!S.noWipe?k(p,0,.045):1;if(pw<1){const a=lerp(-30,130,pw),wp=$('#wipe');full(wp,1);wp.style.clipPath=`polygon(${a}% 0,${a+14}% 0,${a+4}% 100%,${a-10}% 100%)`}}
  if(j===8||(j===9)){fireL.intensity=j===8?30+Math.sin(performance.now()/60)*6:14;fire.visible=true;fire.position.copy(FIREP);slab.visible=true;flames.forEach((f,i)=>{f.scale.set(1+Math.sin(performance.now()/70+i)*.08,1+Math.sin(performance.now()/55+i*2)*.15,1)})}
  if(j>=6&&j<=10){/* keep earlier scene props in the world */}
  if(j===9||j===10){fire.visible=true;slab.visible=true;items.forEach((it,i)=>{it.visible=true;it.position.copy(off(slab.position,lerp(-1.2,1.2,i/3),.3,0))})}
@@ -894,7 +901,7 @@ const audio={on:false,ctx:null,lastStep:-1,B:{},G:{},
  mix(s){this.s=s;const ps=this.ps??s;this.ps=s;if(!this.ctx||!this.on)return;const A=this.ctx,t=A.currentTime,j=Math.min(10,scene0(s)),G=this.G;
   if(s>ps&&s-ps<.5)this.SFX.forEach(([at,n,a])=>{if(ps<at&&s>=at)this[n](a)});
   if(this.rp!=null){const n=Math.floor((this.rp-Math.PI/2)/Math.PI);if(this.lastStep!=null&&n!==this.lastStep)this.foot(n%2);this.lastStep=n}else this.lastStep=null;
-  const under=cam.position.y<0,set=(n,v,tc=.6)=>{G[n]&&G[n].gain.setTargetAtTime(v,t,tc)};
+  const under=cam.position.y<0;if(this.wu&&!under&&s>ps&&s-ps<.5)this.play('splash',.3,1.6,.15,1.2);this.wu=under;const set=(n,v,tc=.6)=>{G[n]&&G[n].gain.setTargetAtTime(v,t,tc)};
   /* wind: the open door, then the full roar of the fall, then the quieter sway under the canopy */
   set('wind',under?0:s<.75?.28:s<5.15?.75:s<6.9?lerp(.75,.2,k(s,5.15,5.6)):.2*(1-k(s,6.9,7.4)));
   set('waves',under?0:lerp(0,.55,k(s,6.6,7.3))*(1-k(s,12,12.6)*.55)*(1-k(s,16,17)*.5));
@@ -920,13 +927,14 @@ const STOPS=[
  {u:at(5,.1),kind:'hold',lbl:'Press and hold to dive',to:at(5,.138)},
  {u:at(5,.66),kind:'look',lbl:'Tap a photo to open it',sub:'Then scroll, or tap here, to swim on'},
  {u:at(6,.45),lbl:'Tap to bring them together'},
+ {u:at(8,.82),lbl:'Tap to look up at the sky'},
  {u:at(9,.86),lbl:'Tap to catch the stars'},
  {u:total,end:1}];
 const NSTEP=STOPS.length-2;
 /* short pauses on the way, [where, seconds], so every line can be read */
-const HOLDS=[[at(1,.32),2],[at(2,.16),2.2],[at(3,.33),2.4],[at(3,.7),1.6],[at(4,.5),2],[at(4,.72),2.2],[at(5,.3),1.3],[at(5,.82),2],[at(6,.9),2.4],[at(7,.58),3.4],[at(8,.82),3],[at(10,.18),1.4],[at(10,.45),1.4]];
+const HOLDS=[[at(1,.32),3.2],[at(2,.16),3.2],[at(3,.33),3.6],[at(3,.7),2.6],[at(4,.5),3],[at(4,.72),3.2],[at(5,.3),1.6],[at(5,.82),3],[at(6,.9),3.4],[at(7,.32),2.8],[at(7,.58),4.2],[at(8,.44),2.4],[at(10,.18),2.2],[at(10,.45),2.2],[at(10,.64),1.6]];
 /* playback speed in scene units per second, faster on the long runs, slower through the slow-motion dive */
-const ZONES=[[at(0,.66),at(1,0),1.4],[at(4,.3),at(5,.1),1.2],[at(5,.13),at(5,.46),.6],[at(5,.86),at(6,.12),1.4],[at(9,0),at(9,.4),1.2]];
+const ZONES=[[at(0,.66),at(1,0),1.3],[at(4,.3),at(5,.1),1.1],[at(5,.13),at(5,.46),.75],[at(9,0),at(9,.4),1.2]];
 const zone=u=>{for(const[a,b,s]of ZONES)if(u>=a&&u<b)return s;return 1};
 const cueEl=$('#cue'),cueL=$('#cuel'),cueS=$('#cues'),ring=$('#cue .fg');
 const cue={show(s){if(!s||s.end||!s.lbl){cueEl.classList.remove('on');return}cueEl.dataset.kind=s.kind||'tap';cueL.textContent=s.lbl;
@@ -936,7 +944,7 @@ const cue={show(s){if(!s||s.end||!s.lbl){cueEl.classList.remove('on');return}cue
  say(txt){cueL.textContent=txt;cueEl.classList.remove('nudge');void cueEl.offsetWidth;cueEl.classList.add('nudge')}};
 const P={si:0,mode:'idle',tgt:0,hurry:0,pause:0,since:0,charge:0,nudges:0,started:0,pd:null,wlock:0,swiped:0,hov:-1,
  go(i){P.tgt=Math.min(i,STOPS.length-1);P.mode='play';P.hurry=0;P.since=0;P.pause=0;P.nudges=0;cue.hide()},
- next(){if(!P.started)return;if(P.mode==='play'){if(P.pause>0)P.pause=0;else P.hurry=1;return}
+ next(how){if(!P.started)return;if(P.mode==='play'){if(how==='tap'&&P.pause>.4)P.pause=.4;return}
   if(P.mode!=='wait')return;const s=STOPS[P.si];if(s.end)return;
   if(s.kind==='hold'){if(++P.nudges>=3){P.launch();return}cue.say(coarse?'Press and hold':'Press and hold, then let go');return}
   P.go(P.si+1)},
@@ -948,7 +956,7 @@ const P={si:0,mode:'idle',tgt:0,hurry:0,pause:0,since:0,charge:0,nudges:0,starte
  launch(){P.ll=performance.now();P.charge=0;ring.style.strokeDashoffset=119.4;P.go(P.si+1);P.since=1},
  tick(dt){dt=Math.min(dt,.08);const s=STOPS[P.si];GAL+=((P.mode==='wait'&&s.kind==='look'?1:0)-GAL)*Math.min(1,dt*3.5);
   if(P.mode==='play'){if(P.pause>0){P.pause-=dt;if(P.pause<=0)P.since=0;return}
-   const T=STOPS[P.tgt].u;let sp=.5*zone(U)*(P.hurry?2.8:1);sp*=cl((T-U)/.22,.16,1);if(!P.hurry)sp*=cl(.25+P.since/.6,.25,1);
+   const T=STOPS[P.tgt].u;let sp=.3*zone(U);sp*=cl((T-U)/.22,.16,1);if(!P.hurry)sp*=cl(.25+P.since/.6,.25,1);
    let nu=U+sp*dt;if(!P.hurry)for(const[h,w]of HOLDS)if(U<h&&nu>=h&&h<T-.05){nu=h;P.pause=w;break}
    if(nu>=T){nu=T;P.si=P.tgt;P.mode='wait';cue.show(STOPS[P.si])}U=nu;P.since+=dt}
   else if(P.mode==='rew'){const T=STOPS[P.tgt].u;U=Math.max(T,U-dt*3.4);if(U<=T){P.si=P.tgt;P.mode='wait';cue.show(STOPS[P.si])}}
@@ -957,13 +965,13 @@ const P={si:0,mode:'idle',tgt:0,hurry:0,pause:0,since:0,charge:0,nudges:0,starte
 /* input */
 const modal=()=>$('#sheet').classList.contains('open')||$('#lb').classList.contains('open');
 const blocked=e=>e.target.closest&&e.target.closest('#hud,#sheet,#lb,#cue,.tag,#endp,#gate');
-addEventListener('wheel',e=>{if(modal()||!P.started)return;e.preventDefault();const now=performance.now();if(now<P.wlock){P.wlock=Math.min(now+240,P.wlock+240);return}if(Math.abs(e.deltaY)<4)return;P.wlock=now+700;e.deltaY>0?P.next():P.back()},{passive:false});
+addEventListener('wheel',e=>{if(modal()||!P.started)return;e.preventDefault();const now=performance.now();if(now<P.wlock){P.wlock=Math.max(P.wlock,now+320);return}if(Math.abs(e.deltaY)<4)return;P.wlock=now+700;e.deltaY>0?P.next():P.back()},{passive:false});
 let ty=null;addEventListener('touchstart',e=>{if(modal()||blocked(e))return;ty=e.touches[0].clientY},{passive:true});
 addEventListener('touchend',e=>{if(ty==null)return;const dy=e.changedTouches[0].clientY-ty;ty=null;if(Math.abs(dy)>45&&P.mode!=='charge'){P.swiped=performance.now();dy<0?P.next():P.back()}},{passive:true});
 addEventListener('pointerdown',e=>{if(modal()||blocked(e)||e.button>0||!P.started)return;P.pd={x:e.clientX,y:e.clientY,t:performance.now()};if(photoAt(e.clientX,e.clientY)<0)P.startCharge()});
 addEventListener('pointerup',e=>{P.endCharge();const d=P.pd;P.pd=null;if(!d||d.charged||modal())return;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>14||performance.now()-d.t>700||performance.now()-P.swiped<450)return;
  const i=photoAt(e.clientX,e.clientY);if(i>=0){openLB(i,e.clientX,e.clientY);return}
- if(P.mode==='wait'&&STOPS[P.si].kind==='look'){cue.say('Tap a photo, or tap here to swim on');return}P.next()});
+ if(P.mode==='wait'&&STOPS[P.si].kind==='look'){cue.say('Tap a photo, or tap here to swim on');return}P.next('tap')});
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||modal())return;const i=photoAt(e.clientX,e.clientY);if(i!==P.hov){P.hov=i;$('#cv').style.cursor=i>=0?'zoom-in':''}});
 cueEl.addEventListener('animationend',e=>{if(e.animationName==='shake')cueEl.classList.remove('nudge')});
 cueEl.addEventListener('pointerdown',e=>{P.pd={x:e.clientX,y:e.clientY,t:performance.now()};P.startCharge()});
@@ -971,7 +979,7 @@ cueEl.addEventListener('click',()=>{if((P.pd&&P.pd.charged)||performance.now()-(
 addEventListener('keydown',e=>{if(modal()||!P.started)return;const tg=e.target,onBtn=tg.closest&&tg.closest('button,a,input')&&tg!==cueEl;
  if((e.key===' '||e.key==='Enter')&&STOPS[P.si].kind==='hold'&&P.mode==='wait'&&!onBtn){e.preventDefault();if(!e.repeat)P.startCharge();return}
  if(e.repeat)return;
- if(['ArrowDown','PageDown','ArrowRight'].includes(e.key)||((e.key===' '||e.key==='Enter')&&!onBtn&&tg!==cueEl)){e.preventDefault();P.next()}
+ if(['ArrowDown','PageDown','ArrowRight'].includes(e.key)||((e.key===' '||e.key==='Enter')&&!onBtn&&tg!==cueEl)){e.preventDefault();P.next('tap')}
  else if(['ArrowUp','PageUp','ArrowLeft'].includes(e.key)){e.preventDefault();P.back()}
  else if(e.key==='Home'){P.restart()}else if(e.key==='End'){P.end()}});
 addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')P.endCharge()});
