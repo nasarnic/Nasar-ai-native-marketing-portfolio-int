@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nasar · Cut 4: the comic</title>
-<meta name="claude:search" content="An interactive 3D scroll film portfolio. A cel-shaded boy jumps from a plane at sunrise, falls through clouds, parachutes onto an island, runs a coast road, dives off a cliff into the sea and ends under a moonlit constellation, while the camera tracks, orbits and dollies with him. Every career fact is written on an object in the scene. Ends with a resume and contact tickets.">
+<meta name="claude:search" content="An interactive 3D comic film portfolio that plays in short beats: tap, scroll or hold to move the story on, and tap the event photos to view them. A cel-shaded boy jumps from a plane at sunrise, falls through clouds, parachutes onto an island, runs a coast road, dives off a cliff into the sea and ends under a moonlit constellation, while the camera tracks, orbits and dollies with him. Every career fact is written on an object in the scene. Ends with a resume and contact tickets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Dela+Gothic+One&family=DM+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
@@ -129,7 +129,7 @@ button{font:inherit;cursor:pointer}
 #gate #snd0{color:#111}
 #gate #nogl{color:#111}
 /* cue: what to do next */
-#cue{position:fixed;left:50%;bottom:clamp(16px,3.2vh,28px);z-index:6;display:flex;align-items:center;gap:12px;padding:8px 18px 8px 10px;min-height:58px;border:3px solid #111;border-radius:16px;background:#ffe14d;color:#111;box-shadow:5px 5px 0 #111;transform:translate(-50%,160%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .25s;text-align:left;max-width:calc(100vw - 24px);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+#cue{position:fixed;left:50%;bottom:clamp(16px,3.2vh,28px);z-index:6;display:flex;align-items:center;gap:12px;padding:8px 18px 8px 10px;min-height:58px;border:3px solid #111;border-radius:16px;background:#ffe14d;color:#111;box-shadow:5px 5px 0 #111;transform:translate(-50%,160%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .25s;text-align:left;width:max-content;max-width:calc(100vw - 24px);touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
 #cue.on{transform:translate(-50%,0);opacity:1;pointer-events:auto;animation:bob 1.6s ease-in-out .6s infinite}
 #cue.nudge{animation:shake .42s}
 @keyframes bob{50%{transform:translate(-50%,-5px)}}
@@ -166,6 +166,7 @@ button{font:inherit;cursor:pointer}
 #lbx{top:12px;right:12px}#lbp{left:14px;top:50%;margin-top:-26px}#lbnx{right:14px;top:50%;margin-top:-26px}
 @media(max-width:700px){#lbp,#lbnx{top:auto;bottom:18px;margin:0}#lbp{left:calc(50% - 66px)}#lbnx{right:calc(50% - 66px)}#lb{padding-bottom:90px}#lb img{max-height:calc(100dvh - 230px)}}
 #phint{pointer-events:none;font-size:15px}
+@media(max-aspect-ratio:1/1){body:has(#cue.on) #clock{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -707,11 +708,15 @@ const SC=[
    else{sp=EDGE.clone().add(fw.clone().multiplyScalar(-1.6)).add(rt.clone().multiplyScalar(.9));sp.y=Hgt(sp.x,sp.z)+.05;ext=.35;suit.quaternion.setFromEuler(new T3.Euler(0,yy,0))}
    suit.position.copy(sp);suitH.scale.y=ext;suitG.position.y=.95+ext;suit.visible=p<.5}
   const ob=[[phone,SWA(.24,0,1.6,-3.2),'#t6a'],[table,SWA(.48,0,-1.8,-3.4),'#t6b'],[golf,SWA(.72,0,1.2-p*2,-3),'#t6c'],[rock,V(101,-37,-23.5),'#t6d']];
-  ob.forEach(([o,pp,t],i)=>{o.position.copy(pp);o.visible=true;if(i===0)o.rotation.set(.3,p*4,Math.sin(p*300)*.08);const q=scr(pp);$(t).classList.toggle('show',q.ok&&q.y>H*.15&&q.y<H*.8);pin(t,k(sk,.02,.1),pp,0,portrait()?70:80)});
-  {const now=performance.now()/1000;evPh.forEach((g,i)=>{const[t,y,z]=EVL[i];g.visible=sk>0;g.position.copy(SWA(t,Math.sin(i*2.3)*.8+Math.sin(now*.4+i)*.3,y+Math.sin(now*.6+i*1.3)*.25,z));g.lookAt(cam.position);g.rotateZ(Math.sin(now*.5+i*1.7)*.2);g.rotateY(Math.sin(now*.35+i)*.25);g.scale.setScalar(P.hov===i?1.14:1)});
-   if(P.mode==='wait'&&STOPS[P.si].kind==='look'){let best=null,bd=1e9;evPh.forEach(g=>{const q=scr(g.position);if(!q.ok||q.x<60||q.x>W-60||q.y<90||q.y>H-140)return;const d=Math.hypot(q.x-W/2,q.y-H*.45);if(d<bd){bd=d;best=g}});if(best)pin('#phint',.5+.5*Math.sin(now*4)**2,best.position,0,-H*.11)}}
+  ob.forEach(([o,pp,t],i)=>{o.position.copy(pp);o.visible=true;if(i===0)o.rotation.set(.3,p*4,Math.sin(p*300)*.08);const q=scr(pp);$(t).classList.toggle('show',q.ok&&q.y>H*.15&&q.y<H*.8);pin(t,k(sk,.02,.1)*(1-GAL),pp,0,portrait()?70:80)});
+  {const now=performance.now()/1000,ga=eo(GAL),pt=portrait(),gs=pt?{c:2,s:.25,dx:.75,dy:.64,y0:1.05}:{c:4,s:.297,dx:.93,dy:.76,y0:.43};
+   /* at the photo stop the seven polaroids drift up and spread out in front of the camera, so every one is easy to tap */
+   evPh.forEach((g,i)=>{const[t,y,z]=EVL[i];g.visible=sk>0;g.position.copy(SWA(t,Math.sin(i*2.3)*.8+Math.sin(now*.4+i)*.3,y+Math.sin(now*.6+i*1.3)*.25,z));
+    if(ga>0){const r=Math.floor(i/gs.c),c=i%gs.c,n=Math.min(gs.c,7-r*gs.c),sp=cam.localToWorld(V((c-(n-1)/2)*gs.dx+Math.sin(now*.7+i)*.015,gs.y0-r*gs.dy+Math.sin(now*.9+i*2)*.02,-2.6));g.position.lerp(sp,ga)}
+    g.lookAt(cam.position);g.rotateZ(Math.sin(now*.5+i*1.7)*.2*(1-ga)+((i%3)-1)*.05*ga);g.rotateY(Math.sin(now*.35+i)*.25*(1-ga));g.scale.setScalar(lerp(1,gs.s,ga)*(P.hov===i?1.1:1))});
+   if(P.mode==='wait'&&STOPS[P.si].kind==='look'){let best=null,bd=1e9;evPh.forEach(g=>{const q=scr(g.position);if(!q.ok||q.x<60||q.x>W-60||q.y<90||q.y>H-140)return;const d=Math.hypot(q.x-W/2,q.y-H*.45);if(d<bd){bd=d;best=g}});if(best&&GAL<.3)pin('#phint',.5+.5*Math.sin(now*4)**2,best.position,0,-H*.11)}}
   capt('#floor6',k(p,.78,.86),'b');say('#s5',k(p,.01,.04)*(1-k(p,.1,.13)),boy.wp('head',[0,.4,0]),-1);say('#s5j',k(p,.23,.25)*(1-k(p,.37,.39)),off(b.pos,0,1,0),1);sfx('#x5',k(p,.455,.47)*(1-k(p,.54,.6)),W*.5,H*.36,6,k(p,.455,.54));
-  pin('#badge6',k(p,.46,.54)*(1-k(p,.96,1)),boy.wp('torso',[0,.6,0]),0,-H*.28*eo(k(p,.46,.56)),Math.sin(p*14)*3)}},
+  pin('#badge6',k(p,.46,.54)*(1-k(p,.96,1))*(1-GAL),boy.wp('torso',[0,.6,0]),0,-H*.28*eo(k(p,.46,.56)),Math.sin(p*14)*3)}},
 {len:2.2,noBlend:1,boy(p){const j=k(p,.66,.74);return{pos:RING.clone(),yaw:-60,pose:juggle(p*40),scale:j,hide:j<=0}},
  cam(p,b){const cr=k(p,0,.25),a=lerp(.9,.9+Math.PI*.9,io(k(p,.2,.68)));const orb={pos:off(RING,Math.sin(a)*12,4.5,Math.cos(a)*12),look:off(RING,0,1,0)};
   if(cr<1){/* out of the sea, straight to a high shot over the hill that drops into the orbit */const s=off(RING,Math.sin(.9)*26,lerp(26,4.5,eo(cr)),Math.cos(.9)*26);return{pos:s.lerp(orb.pos,eo(k(cr,.5,1))),look:off(RING,0,1,0)}}
@@ -795,7 +800,7 @@ function sky(s){s=cl(s,0,11);const i=Math.floor(s),t=s-i,a=SKY[i],b=SKY[Math.min
 }
 
 /* ---------- engine ---------- */
-let total=0,U=0;
+let total=0,U=0,GAL=0;
 function layout(){W=innerWidth;H=innerHeight;R.setSize(W,H,false);cam.aspect=W/H;cam.fov=portrait()?74:48;cam.updateProjectionMatrix();let a=0;SC.forEach(s=>{s.start=a;a+=s.len});total=a}
 layout();addEventListener('resize',layout);
 const allProps=[apple,camO,canopy,pplane,suit,phone,table,golf,rock,laptop,fire,slab,...props7,...items,splash,bubbles,...evPh,...copies.map(c=>c.root)];
@@ -908,9 +913,9 @@ function scene0(s){let a=0;for(let i=0;i<SC.length;i++){if(s<a+SC[i].len)return 
 const at=(i,p)=>SC[i].start+p*SC[i].len;
 const STOPS=[
  {u:0},
- {u:at(0,.3),lbl:'Tap to jump'},
+ {u:at(0,.43),lbl:'Tap to jump'},
  {u:at(2,.77),lbl:'Tap to take the photo'},
- {u:at(3,.012),lbl:'Tap to pull the cord'},
+ {u:at(2,.985),lbl:'Tap to pull the cord'},
  {u:at(4,.25),lbl:'Tap to start walking'},
  {u:at(5,.1),kind:'hold',lbl:'Press and hold to dive',to:at(5,.138)},
  {u:at(5,.66),kind:'look',lbl:'Tap a photo to open it',sub:'Then scroll, or tap here, to swim on'},
@@ -941,7 +946,7 @@ const P={si:0,mode:'idle',tgt:0,hurry:0,pause:0,since:0,charge:0,nudges:0,starte
  startCharge(){if(P.mode!=='wait'||STOPS[P.si].kind!=='hold')return;P.mode='charge';if(P.pd)P.pd.charged=1;cueL.textContent='Keep holding…'},
  endCharge(){if(P.mode==='charge'){P.mode='release';cue.say('Hold a little longer')}},
  launch(){P.ll=performance.now();P.charge=0;ring.style.strokeDashoffset=119.4;P.go(P.si+1);P.since=1},
- tick(dt){dt=Math.min(dt,.05);const s=STOPS[P.si];
+ tick(dt){dt=Math.min(dt,.08);const s=STOPS[P.si];GAL+=((P.mode==='wait'&&s.kind==='look'?1:0)-GAL)*Math.min(1,dt*3.5);
   if(P.mode==='play'){if(P.pause>0){P.pause-=dt;if(P.pause<=0)P.since=0;return}
    const T=STOPS[P.tgt].u;let sp=.5*zone(U)*(P.hurry?2.8:1);sp*=cl((T-U)/.22,.16,1);if(!P.hurry)sp*=cl(.25+P.since/.6,.25,1);
    let nu=U+sp*dt;if(!P.hurry)for(const[h,w]of HOLDS)if(U<h&&nu>=h&&h<T-.05){nu=h;P.pause=w;break}
