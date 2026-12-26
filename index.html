@@ -308,7 +308,7 @@ body.shake #cv{animation:shk .38s}
 
 <div id="bars" aria-hidden="true"><i></i><i></i></div>
 <div id="mk" aria-hidden="true"><div class="tl"><small>Prompt</small><span id="mkp"></span></div><div class="tr">SHOT 001 · NASAR · ISSUE 01</div>
- <div class="ps"><div>wireframe</div><div>clay</div><div>light and colour</div><div>ink and dots</div></div>
+ <div class="ps"><div>wireframe</div><div>clay</div><div>assemble and colour</div><div>light and ink</div></div>
  <div class="br"><span id="mktc">00:00:00:00</span><div class="bar"><i id="mkbar"></i></div><span id="mkpct">Rendering shot 001 · 0%</span></div>
  <i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i></div>
 <button id="skipi" type="button">Skip intro</button>
@@ -859,7 +859,7 @@ function frame(){
  window.__jp=[j,+p.toFixed(3)];audio.rp=null;const b=S.boy(p);boy.at(b.pos,b.yaw||0,b.pitch||0,b.roll||0,b.scale===undefined?1:Math.max(b.scale,.001));boy.pose(b.pose);if(b.hide)boy.root.visible=false;
  let c=S.cam(p,b);{const gh=Hgt(c.pos.x,c.pos.z)+.75;if(c.pos.y<gh&&gh>-5)c.pos.y=gh}
  if(j>0&&p<BL&&!S.noBlend){const pS=SC[j-1],pb=pS.boy(1),pc=pS.cam(1,pb),w=io(p/BL);c={pos:pc.pos.lerp(c.pos,w),look:pc.look.lerp(c.look,w)}}
- if(!INTRO.done){const e=INTRO.on?io(cl((INTRO.t-TL.hide)/(TL.out-TL.hide))):0;c={pos:INTRO.p0.clone().lerp(c.pos,e),look:INTRO.l0.clone().lerp(c.look,e)}}
+ if(!INTRO.done){const e=INTRO.on?io(cl((INTRO.t-TL.hide)/(TL.asm[0]+2.4-TL.hide))):0;c={pos:INTRO.p0.clone().lerp(c.pos,e),look:INTRO.l0.clone().lerp(c.look,e)};const sh=INTRO.sh||0;if(sh>.01){c.pos.add(V(Math.sin(INTRO.t*91)*.05*sh,Math.sin(INTRO.t*73+1)*.05*sh,0))}}
  {const gh=Hgt(c.pos.x,c.pos.z)+.75;if(c.pos.y<gh&&gh>-5)c.pos.y=gh}cam.position.copy(c.pos);cam.lookAt(c.look);skyG.position.copy(cam.position);
  scene.updateMatrixWorld();
  shown=new Set();
@@ -905,6 +905,7 @@ const audio={on:false,ctx:null,lastStep:-1,B:{},G:{},
   const loop=(n,dest,g0=0)=>{const b=this.B[n];if(!b)return;const s=A.createBufferSource(),g=A.createGain();s.buffer=b;s.loop=true;const L=this.LEN[n],ex=b.duration-L,st=ex>.02?Math.min(1105/44100,ex):0;s.loopStart=st;s.loopEnd=st+L;g.gain.value=g0;s.connect(g).connect(dest);s.start(t0,st);this.G[n]=g};
   loop('score',this.mus,.5);loop('pulse',this.mus,0);['wind','waves','under','fire','night'].forEach(n=>loop(n,this.amb,0));
   if(this.mIn)this.mus.gain.setTargetAtTime(1,t0,1.2)},
+ lock(kind){const A=this.ctx;if(!A||!this.on)return;const t=A.currentTime;if(t-(this.lk||0)<.035)return;this.lk=t;const big=kind==='plane';this.nz(t,'highpass',big?1800:3200,big?.09:.06,big?.05:.03);this.tone(big?190:420+Math.random()*260,big?70:180,t,big?.12:.05,big?.12:.06,'triangle');this.tone(2600+Math.random()*900,2600,t+.008,.012,.05,'sine')},
  musicIn(){this.mIn=1;if(this.ctx)this.mus.gain.setTargetAtTime(1,this.ctx.currentTime,1.2)},
  blip(i){const A=this.ctx;if(!A||!this.on)return;const t=A.currentTime;this.tone(1500+i*220,1500+i*220,t,.025,.06,'square');this.tone(2200+i*220,2200+i*220,t+.07,.018,.05,'square')},
  play(n,vol=1,rate=1,off=0,dur){const A=this.ctx,b=this.B[n];if(!A||!b||!this.on)return;const s=A.createBufferSource(),g=A.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=vol;s.connect(g).connect(this.bus);s.start(A.currentTime,off,dur);return s},
@@ -1048,7 +1049,7 @@ evPh.forEach((_,i)=>{const im=new Image();im.src='ev'+(i+1)+'.jpg'});
 
 /* ---------- the opening: a prompt types itself, then the first shot is made in front of you, pass by pass ---------- */
 const PROMPT='a physics graduate at the open door of a plane, sunrise over the sea, comic style';
-const TL={hide:1.2,s1:[1.3,2.7],s2:[3.5,5.0],s3:[5.8,7.3],ink:7.45,title:7.6,out:10.1,end:11.2};
+const TL={hide:1.2,s1:[1.3,2.7],s2:[3.5,5.0],asm:[5.6,8.9],ink:9.05,title:9.2,out:11.7,end:12.8};
 const INTRO={on:0,t:0,done:0,p0:off(PL,-8.6,.95,-1.15),l0:off(DOOR,-1.6,.2,1.2)};
 U=STOPS[1].u;
 const wireM=new T3.MeshBasicMaterial({color:0x8fe6ff,wireframe:true,transparent:true,opacity:.9}),clayM=new T3.MeshStandardMaterial({color:0xd8d2c6,roughness:.85,metalness:0,side:T3.DoubleSide});
@@ -1083,13 +1084,61 @@ void main(){vec2 uv=vUv;float asp=res.x/res.y,d;
  gl_FragColor.rgb+=(h(uv*res+fract(time)*91.)-.5)*.045*fx;
 }`});
 const compS=new T3.Scene(),compC=new T3.OrthographicCamera(-1,1,1,-1,0,1);{const q=new T3.Mesh(new T3.PlaneGeometry(2,2),compM);q.frustumCulled=false;compS.add(q)}
+/* the transformation: the clay shot breaks apart, then every piece flies back and locks in one by one, taking its colour as it locks */
+const ASM=[],WORLD_S=.4,bOut=q=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(q-1,3)+c1*Math.pow(q-1,2)};
+const hsh=(x,y,z,s)=>{const v=Math.sin(x*12.9898+y*78.233+z*37.719+s*4.1)*43758.5453;return v-Math.floor(v)};
+{const wp=V(),pc=plane.position.clone(),bc=off(DOOR,0,-1,0);
+ const groups=new Map(),put=(key,m,kind)=>{if(!groups.has(key))groups.set(key,{ms:[],kind});groups.get(key).ms.push(m)};
+ plane.traverse(o=>{if(o.isMesh&&o.material!==OL)put('p'+o.position.x.toFixed(2)+o.position.y.toFixed(2)+o.position.z.toFixed(2),o,'plane')});
+ boy.root.traverse(o=>{if(o.isMesh&&o.material!==OL)put(o.parent===boy.J.head?'head':o.uuid,o,'boy')});
+ apple.traverse(o=>{if(o.isMesh&&o.material!==OL)put('apple',o,'apple')});
+ cloudG.children.forEach((g,i)=>{if(g.position.distanceTo(PL)<170)g.traverse(o=>{if(o.isMesh)put('c'+i,o,'cloud')})});
+ groups.forEach((g,key)=>{const m0=g.ms[0];m0.getWorldPosition(wp);const p=m0.position,r=hsh(p.x,p.y,p.z,key.length);
+  const cen=g.kind==='boy'||g.kind==='apple'?bc:pc,dir=wp.clone().sub(cen);dir.y+=.4;if(dir.lengthSq()<1e-4)dir.set(0,1,0);dir.normalize();
+  dir.add(V(hsh(r,1,2,3)-.5,hsh(r,4,5,6)-.5,hsh(r,7,8,9)-.5).multiplyScalar(.7)).normalize();
+  const onAxis=g.kind==='plane'&&Math.hypot(wp.y-pc.y,wp.z-pc.z)<1.2;if(g.kind==='plane'&&!onAxis){dir.set(0,wp.y-pc.y,wp.z-pc.z).normalize()}
+  const dist=g.kind==='plane'?(onAxis?.6+r*1.4:3+r*2.5):g.kind==='cloud'?26+r*20:.7+r*1.1,ang=g.kind==='plane'?(.35+r*.5)*(r>.5?1:-1):(g.kind==='boy'?1.6:1)*(.9+r*1.4)*(r>.5?1:-1);
+  const axis=V(hsh(r,2,3,4)-.5,hsh(r,5,6,7)-.5,hsh(r,8,9,1)-.5).normalize();
+  if(g.kind==='plane')axis.set(1,0,0);ASM.push({...g,key,dir,dist,ang,axis,onAxis,wy:wp.y,wd:wp.distanceTo(DOOR),s:0,d:.07});
+  g.ms.forEach(m=>{m.userData.pt=ASM[ASM.length-1]})});
+ const pl=ASM.filter(p=>p.kind==='plane').sort((a,b)=>b.wd-a.wd),cl_=ASM.filter(p=>p.kind==='cloud'),by=ASM.filter(p=>p.kind==='boy').sort((a,b)=>a.wy-b.wy);
+ pl.forEach((p,i)=>{p.s=.13+i/Math.max(1,pl.length-1)*.27;p.d=.08});
+ cl_.forEach((p,i)=>{p.s=.34+(i%7)*.017;p.d=.1});
+ by.forEach((p,i)=>{p.s=.48+i/Math.max(1,by.length-1)*.32;p.d=p.key==='head'?.07:.05});
+ ASM.filter(p=>p.kind==='apple').forEach(p=>{p.s=.84;p.d=.07})}
+const sparks=[];for(let i=0;i<14;i++){const s=new T3.Sprite(new T3.SpriteMaterial({map:glowTex,color:0xfff0c0,transparent:true,depthWrite:false,depthTest:false,blending:T3.AdditiveBlending,opacity:0}));s.visible=false;s.renderOrder=9;scene.add(s);sparks.push({s,t:9})}
+let sparkN=0;function spark(p,big){const k_=sparks[sparkN++%sparks.length];k_.s.position.copy(p);k_.t=0;k_.big=big;k_.s.visible=true}
+function sparkTick(dt){sparks.forEach(k_=>{if(k_.t>1)return;k_.t+=dt/.32;const q=cl(k_.t);k_.s.material.opacity=(1-q)*.95;k_.s.scale.setScalar((k_.big?.55:.3)*(.4+eo(q)*.8));if(k_.t>=1)k_.s.visible=false})}
+const q1=new T3.Quaternion(),lv=V(),pq=new T3.Quaternion();
+function asmPose(a){const ex=eo(cl(a/.1));const saved=[];
+ for(const pt of ASM){let f;if(a<pt.s)f=ex;else f=1-bOut(cl((a-pt.s)/pt.d));pt.snap=a>=pt.s+pt.d*.75;
+  if(Math.abs(f)<1e-4)continue;
+  for(const m of pt.ms){saved.push([m,m.position.clone(),m.quaternion.clone(),m.scale.clone()]);
+   m.parent.getWorldQuaternion(pq);lv.copy(pt.dir).applyQuaternion(pq.invert());
+   if(pt.kind==='cloud'){m.parent.position&&0}
+   m.position.addScaledVector(lv,pt.dist*f*(pt.kind==='cloud'?1/Math.max(.001,m.parent.scale.x):1));
+   m.quaternion.multiply(q1.setFromAxisAngle(pt.axis,pt.ang*f));if(pt.kind!=='plane')m.scale.multiplyScalar(Math.max(.05,1-.35*Math.abs(f)));else if(pt.onAxis){const sc=1+1.7*Math.max(0,f);m.scale.y*=sc;m.scale.z*=sc}}}
+ return saved}
+function renderAsm(rt,withSky,a){const saved=asmPose(a),mats=[],world=a>=WORLD_S;
+ scene.traverse(o=>{if(!o.isMesh)return;if(o.material===OL){const pt=o.parent&&o.parent.userData.pt;if(pt&&!pt.snap&&o.visible){o.visible=false;mats.push([o,null])}return}
+  const pt=o.userData.pt,snapped=pt?pt.snap:world;if(!snapped&&o.material.type!=='ShaderMaterial'){mats.push([o,o.material]);o.material=clayM}});
+ const sf=scene.fog,sv=skyG.visible,cc=R.getClearColor(new T3.Color()),ca=R.getClearAlpha(),spv=SPR.map(o=>o.visible);SPR.forEach(o=>o.visible=false);
+ if(!withSky){skyG.visible=false;scene.fog=world?scene.fog:clayFog;R.setClearColor(0x8a8f9b,1)}
+ R.setRenderTarget(rt);R.render(scene,cam);R.setRenderTarget(null);
+ scene.fog=sf;skyG.visible=sv;R.setClearColor(cc,ca);SPR.forEach((o,i)=>o.visible=spv[i]);
+ mats.forEach(([o,m])=>{if(m)o.material=m;else o.visible=true});saved.forEach(([m,p,q,s])=>{m.position.copy(p);m.quaternion.copy(q);m.scale.copy(s)})}
+function asmTick(a0,a){for(const pt of ASM){const at_=pt.s+pt.d*.75;if(a0<at_&&a>=at_){const c=V();pt.ms[0].getWorldPosition(c);if(pt.kind==='boy'||pt.kind==='apple')spark(c,pt.key==='head');if(pt.kind==='plane')INTRO.sh=Math.min(1,(INTRO.sh||0)+.45);audio.lock(pt.kind)}}
+ if(a0<WORLD_S&&a>=WORLD_S)audio.play('whoosh',.35,.8)}
+
 function introRender(){const t=INTRO.t,sz=R.getDrawingBufferSize(new T3.Vector2());
  if(!rtA||rtA.width!==sz.x||rtA.height!==sz.y){rtA&&rtA.dispose();rtB&&rtB.dispose();rtA=mkRT();rtB=mkRT();rtA.setSize(sz.x,sz.y);rtB.setSize(sz.x,sz.y)}
  const seg=r=>cl((t-r[0])/(r[1]-r[0]));let a,b,pr,mode,edge;
- if(t<TL.s2[0]){a='void';b='wire';pr=seg(TL.s1);mode=0;edge=0x7fe9ff}else if(t<TL.s3[0]){a='wire';b='clay';pr=seg(TL.s2);mode=1;edge=0xcdf6ff}else{a='clay';b='final';pr=seg(TL.s3);mode=2;edge=0xffd89a}
- if(pr<1)renderPass(a,rtA);if(pr>0)renderPass(b,rtB);
+ const as=seg(TL.asm);
+ if(t<TL.s2[0]){a='void';b='wire';pr=seg(TL.s1);mode=0;edge=0x7fe9ff}else if(t<TL.asm[0]){a='wire';b='clay';pr=seg(TL.s2);mode=1;edge=0xcdf6ff}else{a='asm';b='asmsky';pr=cl((as-.8)/.2);mode=2;edge=0xffd89a}
+ if(a==='asm'){if(pr<1)renderAsm(rtA,false,as);if(pr>0)renderAsm(rtB,true,as)}
+ else{if(pr<1)renderPass(a,rtA);if(pr>0)renderPass(b,rtB)}
  const U_=compM.uniforms;U_.tA.value=(pr<1?rtA:rtB).texture;U_.tB.value=(pr>0?rtB:rtA).texture;U_.prog.value=pr;U_.mode.value=mode;U_.edge.value.set(edge);U_.time.value=performance.now()/1000;U_.res.value.set(W,H);
- U_.fx.value=1-k(t,TL.title,TL.end);const hq=scr(boy.wp('head',[0,.4,0]));U_.ctr.value.set(hq.x/W,1-hq.y/H);
+ U_.fx.value=1-k(t,TL.title,TL.end);const hq=scr(boy.wp('head',[0,.4,0]));U_.ctr.value.set(hq.x/W,1-hq.y/H);if(a==='asm'){const dq=scr(off(DOOR,.6,.6,3));U_.ctr.value.set(dq.x/W,1-dq.y/H)}
  R.setRenderTarget(null);R.render(compS,compC)}
 const mkP=[...document.querySelectorAll('#mk .ps div')],passOn=i=>{mkP[i]&&mkP[i].classList.add('now');audio.blip(i)},passOk=i=>{mkP[i]&&(mkP[i].classList.remove('now'),mkP[i].classList.add('ok'))};
 const body=document.body,pad=(n,l=2)=>String(n).padStart(l,'0');
@@ -1097,8 +1146,9 @@ function introTick(dt){if(!INTRO.on)return;const t0=INTRO.t,t=INTRO.t=t0+dt,hit=
  if(hit(TL.hide))$('#gate').style.display='none';
  if(hit(TL.s1[0])){body.classList.add('making');passOn(0)}
  if(hit(TL.s2[0])){passOk(0);passOn(1)}
- if(hit(TL.s3[0])){passOk(1);passOn(2)}
- if(hit(TL.s3[1])){passOk(2);passOn(3)}
+ if(hit(TL.asm[0])){passOk(1);passOn(2);audio.play('whoosh',.8,.6);audio.kick&&audio.ctx&&audio.on&&audio.kick(audio.ctx.currentTime)}
+ {const sg=r=>cl((r-TL.asm[0])/(TL.asm[1]-TL.asm[0]));asmTick(sg(t0),sg(t));if(hit(TL.asm[0]+(TL.asm[1]-TL.asm[0])*.8)){passOk(2);passOn(3)}}
+ sparkTick(dt);INTRO.sh=(INTRO.sh||0)*Math.pow(.02,dt);
  if(hit(TL.ink)){passOk(3);body.classList.add('inked')}
  if(hit(TL.title)){body.classList.add('slam','shake');audio.play('boom',1);audio.musicIn();setTimeout(()=>body.classList.remove('shake'),400)}
  if(hit(TL.out)){body.classList.add('slamout');body.classList.remove('making','letterbox')}

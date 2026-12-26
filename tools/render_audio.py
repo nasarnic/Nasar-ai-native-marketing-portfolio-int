@@ -329,7 +329,7 @@ def score():
 
 # ---------------- intro: a cinematic riser and the impact when the comic slams in ----------------
 def riser():
-    D = 7.5; n = int(D*SR); t = np.arange(n)/SR; y = np.zeros(n); ramp = (t/D)**2.2
+    D = 9.2; n = int(D*SR); t = np.arange(n)/SR; y = np.zeros(n); ramp = (t/D)**2.2
     for base in (55, 82.4, 110, 164.8):
         f = base*(1+ramp*1.0)
         ph = 2*np.pi*np.cumsum(f)/SR
