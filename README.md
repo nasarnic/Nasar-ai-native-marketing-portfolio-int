@@ -9,19 +9,35 @@ Interactive 3D comic-book film portfolio.
 
 ## Branch `interactive-beats` (Dec 2026)
 
-The opening: a prompt types itself ("a physics graduate at the open door of a plane..."). Generate starts an 11-second making-of of the first shot: the camera dollies in while the frame is rebuilt pass by pass (wireframe, clay, light and colour, ink), with a render HUD, letterbox bars, a cinematic riser and an impact as the title slams in. Skip intro jumps straight to the story.
+The opening: a prompt types itself ("a physics graduate at the open door of a plane..."). Generate starts a 12-second making-of of the first shot: the camera dollies in while the frame is rebuilt pass by pass (wireframe, clay, assembly, light and ink). The plane and the boy break apart and lock back together piece by piece in clay, then a line of light rises up the boy from his shoes to his hair, turning clay into full colour while the camera moves in close, before the world itself turns to colour and the title slams in. Skip intro jumps straight to the story.
 
 The story plays in beats instead of a long scroll. Each tap, scroll, swipe or key plays it on to the next stop, where a
-yellow cue says what to do: tap to jump, take the photo, pull the cord, start walking, press and hold to dive, send a
-sonar ping, follow the gold fish, open the event photos at the reef, open the chest, bring the six roles together. There
-are 10 steps. Where there is a line to read, the story slows right down instead of stopping, so it never looks frozen; a
-tap while it plays skips the slow stretch. Story segments along the top show how far along you are.
+yellow cue says what to do: tap to jump, pull the cord, start walking, press and hold to dive. Where there is a line to
+read, the story slows right down instead of stopping, so it never looks frozen; a tap while it plays skips the slow
+stretch. Story segments along the top show how far along you are.
 
-The sea after the dive is its own scene (`DS` in the code), so it keeps the sky, year and sounds of the rest in step: a
-broken arch and columns, a wreck and a whale found by the sonar ring, a silver school with a gold strand, a current with
-bottles, a reef where the seven photos rise, a cave with a chart cut in stone and a chest, and a dark deep with jellyfish.
-Stone, rock, sand and wood are small textures painted in code at load; there are no new image files. The film ends after
-the six roles become one, on the contact card.
+The dive: the splash now plays above water (crown, jet, drops), then foam and bubbles fill the screen and clear on him
+already under the surface. He swims down an avenue of columns and through a sunken gate onto a stone compass.
+
+The sea is a free-choice hub (`DS` and `HUB` in the code). Six places stand round the compass and the visitor picks them
+in any order, by their labels, by tapping them in 3D, or with keys 1 to 6:
+- Wreck: where it began (Ma Foi, Pickyourtrail).
+- Lighthouse: lead generation.
+- Amphitheatre: CXO events, with the seven event photos rising over the seats.
+- Machine: AI agents.
+- Gate: sales, with no numbers.
+- Camera lens: photography and the IIM Sambalpur prize.
+He swims to each place, the camera tracks him and settles on a shot with him in front and the place behind, and a panel
+gives the lines. A spring-arm keeps anything from standing between the camera and him. Each first visit sends a shard of
+light to a gem on the compass. "Back to the compass", "Next" and Esc move him on; "See the whole me" (or the cue at the
+compass) starts the ending, after any number of places.
+
+The ending stays in the sea: the water goes dark, glowing coral and jellyfish come up, the six places' lights rise and
+become stars, the caption reads "Starlight left at different times. It arrives all at once.", the stars rush into his
+raised hand, and the film ends on the contact card. The camera stop during the sky fall is gone; photography now lives
+at the lens.
+
+Stone, rock, sand, wood and the lens band are painted in code at load; there are no new image files.
 Up arrow or scrolling up goes back one stop; Home restarts; End or "Skip to the end" jumps to the contact card.
 
 The previous version (the 3D render marked "needs changes", 15 Dec 2026) is in the git history at commit `6c696ad`.
