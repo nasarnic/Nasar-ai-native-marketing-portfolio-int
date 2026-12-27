@@ -34,10 +34,18 @@ gives the lines. A spring-arm keeps anything from standing between the camera an
 light to a gem on the compass. "Back to the compass", "Next" and Esc move him on; "See the whole me" (or the cue at the
 compass) starts the ending, after any number of places.
 
-The ending stays in the sea: the water goes dark, glowing coral and jellyfish come up, the six places' lights rise and
-become stars, the caption reads "Starlight left at different times. It arrives all at once.", the stars rush into his
-raised hand, and the film ends on the contact card. The camera stop during the sky fall is gone; photography now lives
-at the lens.
+The ending stays in the sea: the water goes dark, glowing coral and jellyfish come up, and the six places' lights rise
+into the stem of a T drawn in stars over the open sea, each named (first sales jobs, lead generation, CXO events, AI
+agents, partner sales, photography). Eight more stars come out across the top for the things he thinks with
+(storytelling, data and analytics, research, visual design, branding and positioning, behaviour psychology, copywriting,
+funnel marketing), and lines join them: "Across: the eight things I think with. Down: the six places I've been. Drawn in
+stars." Then "Starlight left at different times. It arrives all at once.", the whole constellation pulls into one star,
+the star comes down into his raised hand, a ring of gold light from it lights every place, and the contact card comes up.
+The camera stop during the sky fall is gone; photography now lives at the lens.
+
+The wreck carries moss and barnacles, weed hanging from its rails and spars, an anchor and chain, two cannons and broken
+planks in the sand. The sales gate has wide steps up from the compass, two fire bowls, weed hanging from the arch, old
+jars, anemones and more coral.
 
 Stone, rock, sand, wood and the lens band are painted in code at load; there are no new image files.
 Up arrow or scrolling up goes back one stop; Home restarts; End or "Skip to the end" jumps to the contact card.
