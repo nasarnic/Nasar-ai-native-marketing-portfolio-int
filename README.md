@@ -47,6 +47,14 @@ The wreck carries moss and barnacles, weed hanging from its rails and spars, an 
 planks in the sand. The sales gate has wide steps up from the compass, two fire bowls, weed hanging from the arch, old
 jars, anemones and more coral.
 
+Surfaces under water are generated in code: metal (the machine, lighthouse fittings, anchor, cannons, fire bowls) is
+wet and weathered, with patchy rust, verdigris, pitting, barnacle spots and a glossy wet coat drawn in the sea shader,
+in place of clean reflections. Stone, wood and metal facing up carry emerald and brown algae with a slimy sheen, and
+about a thousand swaying algae tufts grow where they face up; tall kelp stands by the wreck and the gate. Blocks have
+rounded, water-worn edges with noise on their faces, sand drifts against the bases, the sand is rippled, and soft
+contact shadows come from a one-time top-down pass of everything touching the seabed. The comic dots and the grain are
+gone from the whole site.
+
 Stone, rock, sand, wood and the lens band are painted in code at load; there are no new image files.
 Up arrow or scrolling up goes back one stop; Home restarts; End or "Skip to the end" jumps to the contact card.
 
