@@ -74,6 +74,16 @@ button{font:inherit;cursor:pointer}
 #gate .in{position:relative;width:min(92vw,660px);text-align:left}
 .pbox{background:rgba(13,17,36,.9);border:1px solid #2a3462;border-radius:18px;padding:20px 22px 18px;box-shadow:0 30px 90px rgba(70,100,255,.18),inset 0 1px 0 rgba(255,255,255,.05);transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .55s ease .25s}
 #gate.go .pbox{transform:translateY(-34vh) scale(.55);opacity:0}
+#gate .gbar{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,40px);z-index:1}
+#gate .gmark{font:400 22px 'Bangers',sans-serif;letter-spacing:.08em;color:#fff}
+#gate .glinks{display:flex;gap:18px;align-items:center}#gate .glinks .hb{display:inline-flex;align-items:center;background:none;border:0;border-radius:0;box-shadow:none;line-height:1;color:#c9d2ff;font:600 14px 'DM Sans';text-decoration:none;min-height:44px;cursor:pointer;padding:0}#gate .glinks .hb:hover{color:#fff;text-decoration:underline}
+#gate .hero{margin:0 0 26px;transition:transform .8s cubic-bezier(.7,0,.2,1),opacity .5s ease}
+#gate .hk{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#7fe9ff}
+#gate .hero h1{font:400 clamp(38px,6.4vw,66px)/.98 'Bangers',sans-serif;letter-spacing:.02em;color:#fff;margin:12px 0 14px;text-wrap:balance}
+#gate .hero h1 em{font-style:normal;color:#ffe14d}
+#gate .hero p{font:400 clamp(15px,1.9vw,17px)/1.55 'DM Sans';color:#aab4e0;margin:0;max-width:56ch}
+#gate.go .hero,#gate.go .gbar{transform:translateY(-18vh);opacity:0;transition:transform .8s cubic-bezier(.7,0,.2,1),opacity .45s ease}
+@media(max-height:700px){#gate .hero{margin-bottom:16px}#gate .hero p{display:none}}
 .plabel{font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#7f8bc2;text-transform:uppercase;display:flex;gap:9px;align-items:center}
 .plabel::before{content:"";width:8px;height:8px;border-radius:50%;background:#45f07a;box-shadow:0 0 10px #45f07a}
 .ptext{font:500 clamp(17px,2.6vw,23px)/1.5 'IBM Plex Mono',monospace;color:#eef2ff;margin:14px 0 18px;min-height:4.5em}
@@ -111,18 +121,6 @@ body.making #mk{opacity:1}
 #skipi{position:fixed;z-index:11;right:14px;top:calc(9vh - 46px);min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#dfe6ff;font:600 12px 'DM Sans';opacity:0;pointer-events:none;transition:opacity .5s}
 body.making #skipi{opacity:1;pointer-events:auto}
 @media(max-width:600px){#mk{font-size:11px}#mk .tl{max-width:72vw}#mk .tr{display:none}#mk .br{bottom:calc(9vh + 100px)}#mk .tl,#mk .ps{left:30px}#mk .br{right:30px}#skipi{top:10px}}
-#slam{position:fixed;inset:0;z-index:9;display:grid;place-items:center;pointer-events:none;text-align:center;padding:0 16px}
-#slam::before{content:"";position:fixed;inset:0;background:#fff;opacity:0}
-body.slam #slam::before{animation:sflash .35s ease-out}
-@keyframes sflash{0%{opacity:0}15%{opacity:.85}100%{opacity:0}}
-#slam .w{opacity:0}
-body.slam #slam .w{animation:slamIn .6s cubic-bezier(.2,1.5,.35,1) forwards}
-body.slamout #slam .w{animation:slamOut .75s cubic-bezier(.6,0,.4,1) forwards}
-@keyframes slamIn{0%{opacity:0;transform:scale(2.6) rotate(-5deg);filter:blur(12px)}55%{opacity:1;filter:blur(0)}100%{opacity:1;transform:scale(1) rotate(-2deg);filter:blur(0)}}
-@keyframes slamOut{from{opacity:1;transform:scale(1) rotate(-2deg)}to{opacity:0;transform:translateY(-34vh) scale(.55) rotate(-7deg)}}
-#slam .iss{font:400 15px 'Bangers',sans-serif;letter-spacing:.14em;background:#111;color:#ffe14d;display:inline-block;padding:5px 12px;transform:rotate(-2deg)}
-#slam h1{font:400 clamp(40px,7vw,104px)/.92 'Bangers',sans-serif;margin:14px 0 0;color:#fff;-webkit-text-stroke:3px #111;text-shadow:6px 6px 0 #111;letter-spacing:.02em}
-#slam h1 em{font-style:normal;color:#e63b2e}
 body.shake #cv{animation:shk .38s}
 @keyframes shk{20%{transform:translate(-9px,6px)}40%{transform:translate(8px,-6px)}60%{transform:translate(-5px,3px)}80%{transform:translate(3px,-2px)}}
 /* sheet */
@@ -218,13 +216,17 @@ body.shake #cv{animation:shk .38s}
 </head>
 <body class="intro">
 <div id="gate">
+  <div class="gbar"><span class="gmark">NASAR</span><span class="glinks"><button class="hb" id="gcv" type="button">Resume</button><a class="hb" href="https://www.linkedin.com/in/nasarul-haq-al-hassan" target="_blank" rel="noopener">LinkedIn</a></span></div>
   <div class="in">
+    <header class="hero"><div class="hk">Nasarul Haq Al Hassan · Chennai</div>
+      <h1>Starlight is the past, arriving all at once. <em>So am I.</em></h1>
+      <p>Now in partner sales at Ganit, with AWS, Databricks and Snowflake. Before that: lead generation, CXO events and AI agents. Photography all along.</p></header>
     <div class="pbox"><div class="plabel">New shot · prompt</div>
       <div class="ptext"><span class="gt">›</span><span id="ptx"></span><i class="caret"></i></div>
       <div class="prow"><button id="jump" type="button" disabled>Generate</button><button id="snd0" type="button" aria-pressed="true">Sound: music on</button></div>
       <div id="nogl">Your browser can't run the 3D film. The resume still works: <button class="hb" id="cv0">Open resume</button></div>
     </div>
-    <div class="pfoot">Nasar · issue 01 · 2018 to now</div>
+    <div class="pfoot">Press Generate to watch the story</div>
   </div>
 </div>
 
@@ -331,7 +333,7 @@ body.shake #cv{animation:shk .38s}
  <div class="br"><span id="mktc">00:00:00:00</span><div class="bar"><i id="mkbar"></i></div><span id="mkpct">Rendering shot 001 · 0%</span></div>
  <i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i></div>
 <button id="skipi" type="button">Skip intro</button>
-<div id="slam" aria-hidden="true"><div class="w"><div class="iss">Nasar · issue 01 · 2018 to now</div><h1>Starlight is the past,<br>arriving all at once.<br><em>So am I.</em></h1></div></div>
+
 
 <div id="sheet" role="dialog" aria-modal="true" aria-label="Resume"><div id="paper"><button class="hb" id="close">Close</button><div id="pbody"></div></div></div>
 
@@ -370,7 +372,7 @@ function sheet(mode){
  const cp=$('#cp');cp&&(cp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(EMAIL).then(()=>cp.textContent='Copied',()=>cp.textContent=EMAIL)});
  $('#sheet').classList.add('open');$('#close').focus();
 }
-$('#k1').onclick=()=>sheet('cv');$('#k3').onclick=()=>sheet('hi');$('#cv0').onclick=()=>sheet('cv');
+$('#k1').onclick=()=>sheet('cv');$('#k3').onclick=()=>sheet('hi');$('#cv0').onclick=()=>sheet('cv');$('#gcv').onclick=()=>sheet('cv');
 $('#close').onclick=()=>$('#sheet').classList.remove('open');
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').classList.remove('open')};
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').classList.remove('open')});
@@ -1755,7 +1757,7 @@ function introTick(dt){if(!INTRO.on)return;const t0=INTRO.t,t=INTRO.t=t0+dt,hit=
   if(hit(TL.asm[0]+(TL.asm[1]-TL.asm[0])*.87)&&audio.on&&audio.ctx){audio.play('whoosh',.5,1.3);[79,84,88,91].forEach((m,i)=>audio.note(audio.mf2(m),.03,1.2,'sine',i*.05))}}
  sparkTick(dt);INTRO.sh=(INTRO.sh||0)*Math.pow(.02,dt);
  if(hit(TL.ink)){passOk(3);body.classList.add('inked')}
- if(hit(TL.title)){body.classList.add('slam','shake');audio.play('boom',1);audio.musicIn();setTimeout(()=>body.classList.remove('shake'),400)}
+ if(hit(TL.title)){audio.play('boom',.4);audio.musicIn()}
  if(hit(TL.out)){body.classList.add('slamout');body.classList.remove('making','letterbox')}
  const f=Math.floor(Math.max(0,t-TL.s1[0])*24);$('#mktc').textContent=`00:00:${pad(Math.floor(f/24))}:${pad(f%24)}`;
  const pc=Math.round(cl((t-TL.s1[0])/(TL.ink-TL.s1[0]))*100);$('#mkbar').style.width=pc+'%';$('#mkpct').textContent=pc<100?'Rendering shot 001 · '+pc+'%':'Render complete';

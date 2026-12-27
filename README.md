@@ -9,6 +9,8 @@ Interactive 3D comic-book film portfolio.
 
 ## Branch `interactive-beats` (Dec 2026)
 
+The first screen reads like a website: a top bar (NASAR, Resume, LinkedIn), the line "Starlight is the past, arriving all at once. So am I." with a short intro under it, and the prompt box with Generate as the way into the film. The title no longer slams in during the making-of.
+
 The opening: a prompt types itself ("a physics graduate at the open door of a plane..."). Generate starts a 12-second making-of of the first shot: the camera dollies in while the frame is rebuilt pass by pass (wireframe, clay, assembly, light and ink). The plane and the boy break apart and lock back together piece by piece in clay, then a line of light rises up the boy from his shoes to his hair, turning clay into full colour while the camera moves in close, before the world itself turns to colour and the title slams in. Skip intro jumps straight to the story.
 
 The story plays in beats instead of a long scroll. Each tap, scroll, swipe or key plays it on to the next stop, where a
