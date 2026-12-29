@@ -65,3 +65,4 @@ The previous version (the 3D render marked "needs changes", 15 Dec 2026) is in t
 - AI agents machine: old bronze gears and pipes with green patina and rust spots, a riveted iron body with plate seams and rust streaks, worn bright edges, round barnacles, reflections tinted by the metal and the water above, moving caustic light on every face.
 - Ending colour: the sea now goes deep blue instead of grey, and the ring that lights the six places glows warm gold over the compass.
 - Phones: light beams no longer glow right in front of the camera, which had washed the view pale.
+- Gear face follow-up: corrosion uses warped, rotated, layered noise at larger sizes (no pixel squares), the three gears sit at different depths and tilt back to mirror the lit water, and a soft wet film sheen shows on the metal.
