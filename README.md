@@ -59,3 +59,9 @@ Stone, rock, sand, wood and the lens band are painted in code at load; there are
 Up arrow or scrolling up goes back one stop; Home restarts; End or "Skip to the end" jumps to the contact card.
 
 The previous version (the 3D render marked "needs changes", 15 Dec 2026) is in the git history at commit `6c696ad`.
+
+
+### Round 9
+- AI agents machine: old bronze gears and pipes with green patina and rust spots, a riveted iron body with plate seams and rust streaks, worn bright edges, round barnacles, reflections tinted by the metal and the water above, moving caustic light on every face.
+- Ending colour: the sea now goes deep blue instead of grey, and the ring that lights the six places glows warm gold over the compass.
+- Phones: light beams no longer glow right in front of the camera, which had washed the view pale.
